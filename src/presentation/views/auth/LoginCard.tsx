@@ -2,6 +2,7 @@
 import type { Control } from 'react-hook-form'
 
 import { ExpiredPasswordDialog } from '#/presentation/components/auth/ExpiredPasswordDialog'
+import { BrandLogo } from '#/presentation/components/shared/BrandLogo'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import type { LoginFormValues } from '#/presentation/hooks/auth/loginSchema'
 import type { ExpiredCredentials } from '#/presentation/hooks/auth/useLogin'
@@ -63,7 +64,7 @@ export function LoginCard({
             <div className="font-poppins min-h-dvh flex flex-col bg-linear-to-b from-brand-soft from-0% to-bg-app to-55% transition-colors duration-300">
                 <main className="flex-1 flex items-center justify-center px-6 py-12 sm:px-10">
                     <div className="w-full max-w-[420px] flex flex-col">
-                        <BrandMark className="self-center mb-7" />
+                        <BrandLogo className="self-center mb-9 h-11 sm:h-12" />
 
                         <header className="mb-9 space-y-2.5 text-center">
                             <h1 className="text-[28px] sm:text-[32px] leading-tight font-semibold tracking-[-0.02em] text-text-main">
@@ -160,34 +161,6 @@ export function LoginCard({
                 </footer>
             </div>
         </>
-    )
-}
-
-function BrandMark({ className = '' }: { className?: string }) {
-    return (
-        <div
-            className={`flex items-center justify-center size-[72px] rounded-[22px] bg-linear-to-br from-brand-deep to-brand-alt text-white ${BRAND_SHADOW} ${className}`}
-        >
-            <ScanCheckIcon />
-        </div>
-    )
-}
-
-function ScanCheckIcon() {
-    return (
-        <svg
-            className="size-10"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-        >
-            <path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5" />
-            <path d="M8.75 12.25 11 14.5l4.25-4.75" />
-        </svg>
     )
 }
 

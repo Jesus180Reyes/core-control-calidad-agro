@@ -1,7 +1,8 @@
-import { Menu, Scale } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useState } from 'react'
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '#/components/ui/sheet'
+import { BrandLogo } from '#/presentation/components/shared/BrandLogo'
 import { SidebarContent } from './SideBar'
 
 /**
@@ -30,12 +31,7 @@ export function MobileNav() {
                 </SheetContent>
             </Sheet>
 
-            <div className="flex items-center gap-2.5">
-                <div className="grid size-8 place-items-center rounded-xl bg-linear-to-br from-brand to-brand/70 text-white shadow-clay-btn">
-                    <Scale className="size-4" strokeWidth={2.2} />
-                </div>
-                <span className="text-[15px] font-extrabold tracking-tight text-text-main">Bascula</span>
-            </div>
+            <BrandLogo className="h-6" />
         </header>
     )
 }

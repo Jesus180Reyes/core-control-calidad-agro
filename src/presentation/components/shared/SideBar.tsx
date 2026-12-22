@@ -1,8 +1,9 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { ChartNoAxesCombined, ChevronRight, ClipboardCheck, LifeBuoy, LogOut, Scale, ShieldCheck, SlidersHorizontal, Telescope, Users } from 'lucide-react'
+import { ChartNoAxesCombined, ChevronRight, ClipboardCheck, LifeBuoy, LogOut, ShieldCheck, SlidersHorizontal, Telescope, Users } from 'lucide-react'
 import { useState } from 'react'
 
 import { AgriAvatar } from '#/presentation/components/agri/AgriAvatar'
+import { BrandLogo } from '#/presentation/components/shared/BrandLogo'
 import { getInitials } from '#/presentation/components/shared/getInitials'
 import { useAuth } from '#/presentation/hooks/auth/useAuth'
 import { usePermissions } from '#/presentation/hooks/auth/usePermissions'
@@ -137,15 +138,10 @@ export function SidebarContent({ onNavigate }: SidebarContentProps) {
     return (
         <>
             <div className="space-y-7">
-                <div className="flex items-center gap-3.5 px-2.5 pt-2">
-                    <div className="relative w-11 h-11 rounded-2xl bg-linear-to-br from-brand to-brand/70 flex items-center justify-center text-white shadow-clay-btn ring-1 ring-inset ring-white/20 transition-transform duration-300 ease-out hover:scale-105 hover:rotate-6">
-                        <Scale className="size-5.5" strokeWidth={2.2} />
-                    </div>
-                    <div className="leading-tight">
-                        <h1 className="text-[17px] font-extrabold tracking-tight text-text-main">
-                            METRIKA 360
-                        </h1>
-                    </div>
+                <div className="px-2.5 pt-3">
+                    <h1>
+                        <BrandLogo className="h-8" />
+                    </h1>
                 </div>
 
                 <nav className="space-y-1.5">

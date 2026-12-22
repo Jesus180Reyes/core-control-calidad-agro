@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
-  <defs>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2E6B45"/>
-      <stop offset="1" stop-color="#3F8A5C"/>
-    </linearGradient>
-  </defs>
-  <rect width="72" height="72" rx="22" fill="url(#brand)"/>
-  <g transform="translate(16 16) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/>
-    <path d="M8.75 12.25 11 14.5l4.25-4.75"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0f172a"/><path fill="#ffffff" transform="translate(10.247 13) scale(0.03467)" d="M1190.6 0V750H969.4V85.6L1015.2 90.8L743.8 750H511.6L240.2 93.4L286 87.4V750H64.8V0H424.4L670.8 627.4H586.4L831 0Z"/><path fill="#6FC48E" d="M12.49 44.50h2.8v7h-2.8Z M18.93 44.50h2v4h-2Z M24.97 44.50h2v4h-2Z M30.61 44.50h2.8v7h-2.8Z M37.04 44.50h2v4h-2Z M43.08 44.50h2v4h-2Z M48.72 44.50h2.8v7h-2.8Z"/></svg>
