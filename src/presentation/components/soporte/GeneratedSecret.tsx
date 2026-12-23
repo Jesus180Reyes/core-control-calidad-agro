@@ -45,7 +45,7 @@ export function GeneratedSecret({ label, value, hint }: GeneratedSecretProps) {
         <div className="space-y-4">
             <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-wide text-text-muted">{label}</p>
-                <div className="flex items-center gap-3 rounded-2xl border border-border-ui bg-bg-app px-4 py-3">
+                <div className="flex items-center gap-3 rounded-2xl border border-border-ui bg-bg-app px-4 py-3 animate-in fade-in zoom-in-95 duration-500 ease-out">
                     <code className="flex-1 select-all break-all font-mono text-2xl font-black tracking-widest text-text-main">
                         {value}
                     </code>
@@ -56,7 +56,7 @@ export function GeneratedSecret({ label, value, hint }: GeneratedSecretProps) {
                         onClick={copy}
                         aria-label={`Copiar ${label.toLowerCase()}`}
                     >
-                        {copied ? <Check /> : <Copy />}
+                        {copied ? <Check className="animate-in zoom-in-50 duration-200" /> : <Copy />}
                         {copied ? 'Copiado' : 'Copiar'}
                     </Button>
                 </div>

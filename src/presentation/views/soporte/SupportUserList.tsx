@@ -46,11 +46,11 @@ export function SupportUserList({ users, selectedId, locked, onSelect }: Support
             </div>
 
             {visibleUsers.length === 0 ? (
-                <p className="px-6 py-12 text-center text-sm text-text-muted">
+                <p className="px-6 py-12 text-center text-sm text-text-muted animate-in fade-in duration-300">
                     {users.length === 0 ? 'No hay usuarios activos.' : 'Ningún usuario coincide con la búsqueda.'}
                 </p>
             ) : (
-                <ul className="space-y-0.5 p-2 lg:max-h-[36rem] lg:overflow-y-auto">
+                <ul className="stagger-in space-y-0.5 p-2 lg:max-h-[36rem] lg:overflow-y-auto">
                     {visibleUsers.map((user) => (
                         <li key={user.id}>
                             <button
@@ -58,11 +58,17 @@ export function SupportUserList({ users, selectedId, locked, onSelect }: Support
                                 aria-current={user.id === selectedId ? 'true' : undefined}
                                 disabled={locked}
                                 onClick={() => onSelect(user.id)}
-                                className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50 aria-current:bg-brand-soft aria-current:opacity-100"
+                                className="group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-[background-color,opacity,scale] duration-200 ease-out outline-none active:scale-[0.98] hover:bg-muted focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 aria-current:bg-brand-soft aria-current:opacity-100"
                             >
+                                {user.id === selectedId && (
+                                    <span
+                                        aria-hidden
+                                        className="absolute inset-y-0 left-0 my-auto h-6 w-1 rounded-r-full bg-brand animate-in fade-in zoom-in-50 duration-300"
+                                    />
+                                )}
                                 <span
                                     aria-hidden
-                                    className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/12 text-[11px] font-black tracking-wide text-brand"
+                                    className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/12 text-[11px] font-black tracking-wide text-brand transition-transform duration-200 ease-out group-enabled:group-hover:scale-105"
                                 >
                                     {getInitials(user.nombre)}
                                 </span>

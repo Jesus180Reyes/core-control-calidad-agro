@@ -15,7 +15,7 @@ export function PanelStep({ title, description, footer, children }: PanelStepPro
     }, [title])
 
     return (
-        <section className="space-y-5 animate-in fade-in duration-300">
+        <section className="space-y-5 animate-in fade-in slide-in-from-right-4 duration-300 ease-out">
             <div className="space-y-1.5">
                 <h3 ref={titleRef} tabIndex={-1} className="text-lg font-extrabold text-text-main outline-none">
                     {title}

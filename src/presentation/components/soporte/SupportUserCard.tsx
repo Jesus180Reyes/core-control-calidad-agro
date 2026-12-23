@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { KeyRound, ShieldCheck } from 'lucide-react'
 
+import { cn } from '#/lib/utils'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { getInitials } from '#/presentation/components/shared/getInitials'
 import { GeneratedSecret } from '#/presentation/components/soporte/GeneratedSecret'
@@ -19,6 +20,7 @@ interface SupportUserCardProps {
 
 export function SupportUserCard({ user, onLockChange }: SupportUserCardProps) {
     const [step, setStep] = useState<CardStep>('detail')
+    const [hasReturned, setHasReturned] = useState(false)
     const password = useResetUserPassword({ userId: user.id })
     const pin = useAssignSupervisorPin({ userId: user.id })
 
@@ -31,6 +33,7 @@ export function SupportUserCard({ user, onLockChange }: SupportUserCardProps) {
         password.reset()
         pin.reset()
         setStep('detail')
+        setHasReturned(true)
     }
 
     const facts = [
@@ -65,11 +68,11 @@ export function SupportUserCard({ user, onLockChange }: SupportUserCardProps) {
     )
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300 ease-out">
             <header className="flex items-center gap-4">
                 <span
                     aria-hidden
-                    className="grid size-16 shrink-0 place-items-center rounded-3xl bg-brand/12 text-xl font-black text-brand"
+                    className="grid size-16 shrink-0 place-items-center rounded-3xl bg-brand/12 text-xl font-black text-brand animate-in zoom-in-75 duration-300 ease-out"
                 >
                     {getInitials(user.nombre)}
                 </span>
@@ -93,7 +96,12 @@ export function SupportUserCard({ user, onLockChange }: SupportUserCardProps) {
             </dl>
 
             {step === 'detail' && (
-                <ul className="divide-y divide-border-ui">
+                <ul
+                    className={cn(
+                        'divide-y divide-border-ui',
+                        hasReturned && 'animate-in fade-in slide-in-from-left-4 duration-300 ease-out',
+                    )}
+                >
                     {actions.map(({ title, description, icon: Icon, label, step: nextStep, isVisible }) => isVisible && (
                         <li key={title} className="flex flex-wrap items-center gap-4 py-5 first:pt-0 last:pb-0">
                             <span
