@@ -18,6 +18,7 @@ interface ControlledInputProps<TFieldValues extends FieldValues> {
     /** Para campos numéricos: guarda el valor como número en vez de string. */
     valueAsNumber?: boolean
     format?: (value: string) => string
+    inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode']
 }
 
 export function ControlledInput<TFieldValues extends FieldValues>({
@@ -33,7 +34,8 @@ export function ControlledInput<TFieldValues extends FieldValues>({
     disabled = false,
     autoComplete,
     valueAsNumber = false,
-    format
+    format,
+    inputMode,
 }: ControlledInputProps<TFieldValues>) {
     return (
         <Controller
@@ -78,7 +80,7 @@ export function ControlledInput<TFieldValues extends FieldValues>({
                                         const input = e.target
                                         const caret = input.selectionStart ?? valor.length
                                         const formatted = format(valor)
-                                        const nextCaret = format(valor.slice(0, caret)).length
+                                        const nextCaret = caretAfter(formatted, format(valor.slice(0, caret)))
 
                                         input.value = formatted
                                         input.setSelectionRange(nextCaret, nextCaret)
@@ -90,6 +92,7 @@ export function ControlledInput<TFieldValues extends FieldValues>({
                                 }}
                                 id={name}
                                 type={type}
+                                inputMode={inputMode}
                                 placeholder={placeholder}
                                 value={field.value ?? ''}
                                 disabled={disabled}
@@ -126,6 +129,20 @@ export function ControlledInput<TFieldValues extends FieldValues>({
             }}
         />
     )
+}
+
+const SIGNIFICANT_CHAR = /[\p{L}\p{N}.]/u
+
+function caretAfter(formatted: string, formattedPrefix: string): number {
+    let pending = [...formattedPrefix].filter((char) => SIGNIFICANT_CHAR.test(char)).length
+    let position = 0
+
+    while (pending > 0 && position < formatted.length) {
+        if (SIGNIFICANT_CHAR.test(formatted[position])) pending--
+        position++
+    }
+
+    return position
 }
 
 function IconoError() {

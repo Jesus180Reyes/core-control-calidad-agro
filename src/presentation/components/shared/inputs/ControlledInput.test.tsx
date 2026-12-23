@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 
 import { ControlledInput } from './ControlledInput'
 import { formatDocumentNumber } from '#/presentation/helpers/text/formatDocumentNumber'
+import { formatAmountInput } from '#/presentation/helpers/number/formatAmountInput'
 
 afterEach(cleanup)
 
@@ -91,5 +92,47 @@ describe('ControlledInput con format', () => {
         typeInto(input, '000-')
 
         expect(input.value).toBe('000')
+    })
+})
+
+function AmountField() {
+    const { control } = useForm<{ monto: string }>({ defaultValues: { monto: '' } })
+
+    return <ControlledInput control={control} name="monto" label="Monto" format={formatAmountInput} />
+}
+
+describe('ControlledInput con la máscara de montos', () => {
+    function renderAmount() {
+        render(<AmountField />)
+        return screen.getByLabelText('Monto') as HTMLInputElement
+    }
+
+    it('agrega la coma de miles al escribir', () => {
+        const input = renderAmount()
+
+        typeInto(input, '1234.5')
+
+        expect(input.value).toBe('1,234.5')
+        expect(input.selectionStart).toBe(7)
+    })
+
+    it('escribir en el medio deja el cursor detrás del dígito nuevo', () => {
+        const input = renderAmount()
+        typeInto(input, '1,234')
+
+        typeInto(input, '1,2394', 5)
+
+        expect(input.value).toBe('12,394')
+        expect(input.selectionStart).toBe(5)
+    })
+
+    it('borrar la coma corre el cursor sin saltar al final', () => {
+        const input = renderAmount()
+        typeInto(input, '12,345')
+
+        typeInto(input, '12,45', 3)
+
+        expect(input.value).toBe('1,245')
+        expect(input.selectionStart).toBe(3)
     })
 })

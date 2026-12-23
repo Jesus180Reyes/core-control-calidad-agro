@@ -1,4 +1,4 @@
-const formatoMonto = new Intl.NumberFormat('es', {
+const formatoMonto = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
 })

@@ -1,16 +1,20 @@
 import z from 'zod'
 import { toDateParam } from '#/presentation/helpers/date/toDateParam'
+import { parseAmount } from '#/presentation/helpers/number/formatAmountInput'
+
+function amountSchema(required: string, negative: string, fallback?: number) {
+    return z.preprocess(
+        (value) => parseAmount(value) ?? fallback,
+        z.number({ error: required }).nonnegative(negative),
+    )
+}
 
 const impuestoSchema = z.object({
     tarifa: z
         .number({ error: 'Tarifa requerida' })
         .nonnegative('La tarifa no puede ser negativa'),
-    base_gravada: z
-        .number({ error: 'Base gravada requerida' })
-        .nonnegative('La base gravada no puede ser negativa'),
-    impuesto: z
-        .number({ error: 'Impuesto requerido' })
-        .nonnegative('El impuesto no puede ser negativo'),
+    base_gravada: amountSchema('Base gravada requerida', 'La base gravada no puede ser negativa'),
+    impuesto: amountSchema('Impuesto requerido', 'El impuesto no puede ser negativo'),
 })
 
 const loteSchema = z.object({
@@ -56,17 +60,17 @@ export const createDocumentoFiscalSchema = z.object({
     tipo_cambio: z
         .number({ error: 'El tipo de cambio debe ser un numero' })
         .positive('El tipo de cambio debe ser mayor a 0'),
-    importe_exento: z
-        .number({ error: 'El importe exento debe ser un numero' })
-        .nonnegative('El importe exento no puede ser negativo')
-        .default(0),
-    importe_exonerado: z
-        .number({ error: 'El importe exonerado debe ser un numero' })
-        .nonnegative('El importe exonerado no puede ser negativo')
-        .default(0),
-    total: z
-        .number({ error: 'Total requerido' })
-        .nonnegative('El total no puede ser negativo'),
+    importe_exento: amountSchema(
+        'El importe exento debe ser un numero',
+        'El importe exento no puede ser negativo',
+        0,
+    ),
+    importe_exonerado: amountSchema(
+        'El importe exonerado debe ser un numero',
+        'El importe exonerado no puede ser negativo',
+        0,
+    ),
+    total: amountSchema('Total requerido', 'El total no puede ser negativo'),
     referencia_exencion:
         z.string().trim().min(1, 'La referencia de exencion no puede ir vacia').max(50, 'La referencia de exencion no puede exceder los 50 caracteres').optional(),
 

@@ -12,6 +12,7 @@ import { useClientInspection } from '#/presentation/hooks/inspeccion-clientes/us
 import type { CreateDocumentoFiscalFormValues } from '#/presentation/schema/documentos-fiscales/create-documento-fiscal-schema'
 import { useFinishedLotes } from '#/presentation/hooks/finished-lotes/useFinishedLotes'
 import { formatDocumentNumber } from '#/presentation/helpers/text/formatDocumentNumber'
+import { formatAmount, formatAmountInput, parseAmount } from '#/presentation/helpers/number/formatAmountInput'
 
 export const CREATE_DOCUMENTO_FISCAL_FORM_ID = 'form-crear-documento-fiscal'
 
@@ -35,9 +36,7 @@ const filaLoteVacia = () =>
 
 /** Un campo vacío del form llega como `undefined`, y `Number('')` daría 0. */
 function aNumero(valor: unknown): number {
-    const numero = Number(valor)
-
-    return Number.isFinite(numero) ? numero : 0
+    return parseAmount(valor) ?? 0
 }
 
 /**
@@ -203,17 +202,17 @@ export function CreateDocumentoFiscalForm() {
                         control={control}
                         name="importe_exento"
                         label="Importe exento"
-                        type="number"
                         placeholder="0.00"
-                        valueAsNumber
+                        inputMode="decimal"
+                        format={formatAmountInput}
                     />
                     <ControlledInput
                         control={control}
                         name="importe_exonerado"
                         label="Importe exonerado"
-                        type="number"
                         placeholder="0.00"
-                        valueAsNumber
+                        inputMode="decimal"
+                        format={formatAmountInput}
                     />
                     <TotalField />
                     {/*
@@ -254,7 +253,7 @@ function TotalField() {
     )
 
     useEffect(() => {
-        setValue('total', total, { shouldValidate: true })
+        setValue('total', formatAmount(total), { shouldValidate: true })
     }, [total])
 
     return (
@@ -262,9 +261,7 @@ function TotalField() {
             control={control}
             name="total"
             label="Total (calculado)"
-            type="number"
             placeholder="0.00"
-            valueAsNumber
             disabled
         />
     )
@@ -326,17 +323,17 @@ function ImpuestosSection() {
                         control={control}
                         name={`impuestos.${index}.base_gravada`}
                         label="Base gravada"
-                        type="number"
                         placeholder="0.00"
-                        valueAsNumber
+                        inputMode="decimal"
+                        format={formatAmountInput}
                     />
                     <ControlledInput
                         control={control}
                         name={`impuestos.${index}.impuesto`}
                         label="Impuesto"
-                        type="number"
                         placeholder="0.00"
-                        valueAsNumber
+                        inputMode="decimal"
+                        format={formatAmountInput}
                     />
                 </FormRow>
             ))}
