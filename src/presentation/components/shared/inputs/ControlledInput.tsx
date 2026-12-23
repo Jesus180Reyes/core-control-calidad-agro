@@ -17,6 +17,7 @@ interface ControlledInputProps<TFieldValues extends FieldValues> {
     autoComplete?: string
     /** Para campos numéricos: guarda el valor como número en vez de string. */
     valueAsNumber?: boolean
+    format?: (value: string) => string
 }
 
 export function ControlledInput<TFieldValues extends FieldValues>({
@@ -31,7 +32,8 @@ export function ControlledInput<TFieldValues extends FieldValues>({
     uppercase = false,
     disabled = false,
     autoComplete,
-    valueAsNumber = false
+    valueAsNumber = false,
+    format
 }: ControlledInputProps<TFieldValues>) {
     return (
         <Controller
@@ -69,6 +71,18 @@ export function ControlledInput<TFieldValues extends FieldValues>({
                                     // guardaría un 0 que parece un peso cargado.
                                     if (valueAsNumber) {
                                         field.onChange(valor === '' ? undefined : Number(valor))
+                                        return
+                                    }
+
+                                    if (format) {
+                                        const input = e.target
+                                        const caret = input.selectionStart ?? valor.length
+                                        const formatted = format(valor)
+                                        const nextCaret = format(valor.slice(0, caret)).length
+
+                                        input.value = formatted
+                                        input.setSelectionRange(nextCaret, nextCaret)
+                                        field.onChange(formatted)
                                         return
                                     }
 

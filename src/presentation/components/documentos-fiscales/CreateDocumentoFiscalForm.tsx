@@ -11,6 +11,7 @@ import { useGetCatalogosUnidadMedida } from '#/presentation/hooks/catalogos/useG
 import { useClientInspection } from '#/presentation/hooks/inspeccion-clientes/useClientInspection'
 import type { CreateDocumentoFiscalFormValues } from '#/presentation/schema/documentos-fiscales/create-documento-fiscal-schema'
 import { useFinishedLotes } from '#/presentation/hooks/finished-lotes/useFinishedLotes'
+import { formatDocumentNumber } from '#/presentation/helpers/text/formatDocumentNumber'
 
 export const CREATE_DOCUMENTO_FISCAL_FORM_ID = 'form-crear-documento-fiscal'
 
@@ -152,7 +153,7 @@ export function CreateDocumentoFiscalForm() {
                         name="numero_completo"
                         label="Número del documento"
                         placeholder="000-001-01-00000001"
-                        uppercase
+                        format={formatDocumentNumber}
                     />
                     <ControlledDatePicker
                         control={control}

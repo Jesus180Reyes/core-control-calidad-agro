@@ -29,6 +29,14 @@ describe('formatDocumentNumber', () => {
         expect(formatDocumentNumber('abc-/.')).toBe('')
     })
 
+    it('formatear un prefijo da un prefijo del valor formateado', () => {
+        const value = '00a0-01 01x0000000199'
+
+        for (let end = 0; end <= value.length; end++) {
+            expect(formatDocumentNumber(value).startsWith(formatDocumentNumber(value.slice(0, end)))).toBe(true)
+        }
+    })
+
     it('corta en el dígito 16', () => {
         expect(formatDocumentNumber('00000101000000019999')).toBe('000-001-01-00000001')
     })
