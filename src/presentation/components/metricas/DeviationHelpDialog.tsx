@@ -29,6 +29,7 @@ export function DeviationHelpDialog() {
                 open={open}
                 onOpenChange={setOpen}
                 title="Desviación frente al ideal"
+                icon={CircleHelp}
                 description="Cuánto se alejan los pesajes del peso ideal de su producto."
                 size="lg"
                 footer={

@@ -448,6 +448,10 @@
   --mobile-nav-h: calc(2.75rem + 0.75rem + 1px + max(0.75rem, env(safe-area-inset-top)));
 }
 
+[data-slot='dialog-overlay'] {
+  background-color: rgb(9 13 22 / 0.5);
+}
+
 @custom-variant dark (.dark &);
 @custom-variant light (.light &);
 

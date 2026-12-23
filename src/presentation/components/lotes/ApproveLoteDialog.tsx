@@ -1,3 +1,4 @@
+import { CircleCheck } from 'lucide-react'
 import { useEffect } from 'react'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
@@ -29,6 +30,7 @@ export function ApproveLoteDialog({
             open={open}
             onOpenChange={onOpenChange}
             title="Aprobar lote"
+            icon={CircleCheck}
             description={`Se va a aprobar el lote "${lote.nombre_lote}" (ID ${lote.id}). Esta acción no se puede deshacer.`}
             showCloseButton
             size="lg"
@@ -43,7 +45,7 @@ export function ApproveLoteDialog({
                         Cancelar
                     </CustomButton>
                     <CustomButton
-                        variant="success"
+                        variant="primary"
                         fullWidth={false}
                         onClick={() => aprobarLote()}
                         disabled={isPending}

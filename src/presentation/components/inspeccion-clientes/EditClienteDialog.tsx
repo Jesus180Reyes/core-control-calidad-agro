@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react'
 import { Suspense, useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryErrorResetBoundary } from '@tanstack/react-query'
@@ -65,6 +66,7 @@ export function EditClienteDialog({
                     open
                     onOpenChange={onOpenChange}
                     title="Editar cliente"
+                    icon={Pencil}
                     showCloseButton
                     size="lg"
                     footer={
@@ -92,7 +94,7 @@ export function EditClienteDialog({
         >
             <Suspense
                 fallback={
-                    <CustomDialog open onOpenChange={onOpenChange} title="Editar cliente" showCloseButton size="lg">
+                    <CustomDialog open onOpenChange={onOpenChange} title="Editar cliente" icon={Pencil} showCloseButton size="lg">
                         <LoadingState size="sm" className="py-10" />
                     </CustomDialog>
                 }
@@ -135,6 +137,7 @@ function EditClienteForm({
             open
             onOpenChange={onOpenChange}
             title="Editar cliente"
+            icon={Pencil}
             description="Cambie los datos y pulse Guardar cambios."
             showCloseButton
             size="lg"

@@ -1,3 +1,4 @@
+import { KeyRound } from 'lucide-react'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
@@ -56,6 +57,8 @@ export function ExpiredPasswordDialog({
                 if (!abierto && !enviando) onClose()
             }}
             title="Tu contraseña venció"
+            icon={KeyRound}
+            tone="warning"
             description={`${reason}. Elegí una contraseña nueva y después ingresá con ella.`}
             size="sm"
             footer={

@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react'
 import type { FormEvent } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, type SubmitHandler } from 'react-hook-form'
@@ -56,6 +57,7 @@ export function CreateOrigenDialog({ open, onOpenChange, onCreated }: CreateOrig
             open={open}
             onOpenChange={handleOpenChange}
             title="Nuevo origen"
+            icon={MapPin}
             description="El origen queda disponible para los lotes de todos los clientes."
             size="sm"
             footer={

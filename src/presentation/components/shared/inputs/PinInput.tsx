@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/input-otp'
 
 interface PinInputProps {
+    id?: string
     value: string
     onChange: (value: string) => void
     /** Cantidad de dígitos. */
@@ -30,6 +31,7 @@ interface PinInputProps {
  * teclado numérico del móvil los resuelve la librería y no nosotros.
  */
 export function PinInput({
+    id,
     value,
     onChange,
     length = 4,
@@ -42,6 +44,7 @@ export function PinInput({
 }: PinInputProps) {
     return (
         <InputOTP
+            id={id}
             ref={ref}
             maxLength={length}
             value={value}
@@ -51,17 +54,17 @@ export function PinInput({
             inputMode="numeric"
             disabled={disabled}
             autoFocus={autoFocus}
-            containerClassName="justify-center"
+            containerClassName="w-full"
         >
-            <InputOTPGroup className="gap-3">
+            <InputOTPGroup className="w-full gap-2.5">
                 {Array.from({ length }, (_, index) => (
                     <InputOTPSlot
                         key={index}
                         index={index}
                         aria-invalid={invalid}
-                        className={`size-12 rounded-xl border text-xl font-black transition-colors first:rounded-l-xl last:rounded-r-xl ${invalid
+                        className={`h-14 w-auto min-w-0 flex-1 rounded-xl border-2 bg-bg-app text-2xl font-black transition-colors first:rounded-l-xl last:rounded-r-xl ${invalid
                             ? 'border-red-500 text-red-600 dark:text-red-400'
-                            : 'border-border-ui text-text-main data-[active=true]:border-brand'
+                            : 'border-slate-300 text-text-main dark:border-slate-600 data-[active=true]:border-brand'
                             } ${
                             // `text-security` enmascara el dígito sin perder el input real.
                             masked ? '[-webkit-text-security:disc] [text-security:disc]' : ''

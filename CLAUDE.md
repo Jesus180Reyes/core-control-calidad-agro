@@ -282,6 +282,10 @@ Vitest sin archivo de configuración propio: los tests que necesiten DOM deben e
 
 react-hook-form + zod (`@hookform/resolvers`) a través de los wrappers `Controlled*` en `presentation/components/shared/inputs/` (`ControlledInput`, `ControlledSelector`, `ControlledDatePicker`), que reciben `control` y `name` tipados y ya pintan label y error.
 
+## Diálogos
+
+Un diálogo nuevo se arma con `CustomDialog` (`components/shared/dialog/`): `icon`, `tone` (`brand`, `danger`, `warning`), `title`, `description` y `footer`. Los datos de lo que se confirma van en un `SummaryList`. El pie reparte el ancho en partes iguales, así que los `CustomButton` van directo adentro del fragmento de `footer`, sin un `div` alrededor. `components/ui/dialog.tsx` no se edita: el fondo oscuro sale de una regla sobre `[data-slot='dialog-overlay']` en `styles.css`. La excepción es `ScaleConnectedDialog`, que tiene su propia animación.
+
 ## Tablas
 
 `presentation/components/shared/table/DataTable.tsx` es la forma de pintar una tabla nueva. Corre sobre **TanStack Table v9** (`useTable`, `tableFeatures`, `<table.FlexRender>`) montado sobre la primitiva `components/ui/table.tsx` de shadcn, que **no se edita**: los tokens del proyecto se le pasan por `className` desde el `DataTable`. Los ejemplos de data-table que circulan por internet son de v8 (`useReactTable`, `getCoreRowModel`, `flexRender`, `declare module` para la `meta`) y **no compilan** acá; la referencia son las skills que el propio paquete trae en `node_modules/@tanstack/react-table/skills/` y `node_modules/@tanstack/table-core/skills/`.

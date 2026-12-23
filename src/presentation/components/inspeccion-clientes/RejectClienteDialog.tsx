@@ -1,9 +1,11 @@
+import { Ban } from 'lucide-react'
 import { useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import { useRechazarCliente } from '#/presentation/hooks/clientes/useRechazarCliente'
 import { rechazarClienteSchema, type RechazarClienteSchema } from '#/presentation/schema/rechazar-cliente/rechazarClienteSchema'
@@ -46,9 +48,11 @@ export function RejectClienteDialog({
             open={open}
             onOpenChange={onOpenChange}
             title="Rechazar cliente"
-            description={`Se va a rechazar al cliente "${cliente.nombre}" (ID ${cliente.id}). Esta acción no se puede deshacer.`}
+            description={cliente.nombre}
+            icon={Ban}
+            tone="danger"
             showCloseButton
-            size="lg"
+            size="md"
             footer={
                 <>
                     <CustomButton
@@ -77,10 +81,10 @@ export function RejectClienteDialog({
                     id="form-rechazar-cliente"
                     onSubmit={form.handleSubmit(onSubmit)}
                 >
-                    <p className="text-sm text-text-muted">
-                        Confirmá el rechazo para que el cliente quede fuera de la
-                        inspección.
-                    </p>
+                    <SummaryList items={[
+                        { label: 'Producto', value: cliente.producto ?? '—' },
+                        { label: 'ID', value: cliente.id },
+                    ]} />
 
                     <ControlledInput
                         control={form.control}
@@ -90,6 +94,10 @@ export function RejectClienteDialog({
                         type="text"
                         uppercase
                     />
+
+                    <p className="text-sm text-text-muted">
+                        El cliente queda fuera de la inspección. Esta acción no se puede deshacer.
+                    </p>
                 </form>
             </FormProvider>
         </CustomDialog>

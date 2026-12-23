@@ -2,7 +2,7 @@ import type { InfoDesconexion } from "#/presentation/types/control-calidad/bascu
 import type { OperacionData, ParametrosData } from "#/presentation/types/control-calidad/control-calidad.types"
 import type { Cliente } from "#/presentation/types/clientes/clientes.types"
 import type { Lote } from "#/presentation/types/lotes/lotes.types"
-import type { AutorizacionSupervisor, PesajeCreado } from "#/presentation/types/pesajes/pesajes.types"
+import type { AutorizacionSupervisor, WeighingTicket } from "#/presentation/types/pesajes/pesajes.types"
 import type { ScaleProfile } from "#/presentation/types/control-calidad/perfil-bascula.types"
 import type { ClaveBascula } from "#/presentation/types/control-calidad/selector-bascula.types"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -160,7 +160,7 @@ export function useControlCalidad(cliente: Cliente | null, lote: Lote | null) {
      * El pesaje que espera su ticket. Mientras no sea `null`, el modal de
      * impresión está abierto y es la única acción disponible en la pantalla.
      */
-    const [pesajeRegistrado, setPesajeRegistrado] = useState<PesajeCreado | null>(null)
+    const [pesajeRegistrado, setPesajeRegistrado] = useState<WeighingTicket | null>(null)
 
     /** Impresiones fallidas del ticket actual; se reinicia con cada pesaje nuevo. */
     const [fallosDeImpresion, setFallosDeImpresion] = useState<number>(0)
@@ -255,7 +255,7 @@ export function useControlCalidad(cliente: Cliente | null, lote: Lote | null) {
         if (!creado) return
 
         // El pesaje guardado abre el ticket: la impresión es el paso que lo cierra.
-        setPesajeRegistrado(creado)
+        setPesajeRegistrado({ ...creado, peso_bruto: scale.pesoEstable, tara })
         setFallosDeImpresion(0)
         setImpresionIniciada(false)
 

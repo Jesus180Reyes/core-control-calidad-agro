@@ -1,5 +1,7 @@
+import { Ban } from 'lucide-react'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
 import { formatDate } from '#/presentation/helpers/date/formatDate'
 import { rechazarPesajeSchema, type RechazarPesajeSchema } from '#/presentation/schema/rechazar-pesaje/rechazarPesajeSchema'
 import type { PesajeData } from '#/presentation/types/pesajes/pesajesResponse'
@@ -46,9 +48,11 @@ export function RejectPesajeDialog({
             onOpenChange={onOpenChange}
             title="Rechazar pesaje"
 
-            description={`Se va a rechazar el pesaje con ID ${pesaje.id} con fecha de  ${formatDate(pesaje.created_at)}. Esta acción no se puede deshacer.`}
+            description={pesaje.nombre_lote}
+            icon={Ban}
+            tone="danger"
             showCloseButton
-            size='lg'
+            size="md"
             footer={
                 <>
                     <CustomButton
@@ -77,10 +81,11 @@ export function RejectPesajeDialog({
                     id="form-rechazar-pesaje"
                     onSubmit={form.handleSubmit(onSubmit, onError)}
                 >
-                    <p className="text-sm text-text-muted">
-                        Confirmá el rechazo para que el pesaje quede fuera de la
-                        inspección del lote.
-                    </p>
+                    <SummaryList items={[
+                        { label: 'Fecha', value: formatDate(pesaje.created_at) },
+                        { label: 'Peso neto', value: `${pesaje.peso_neto} ${pesaje.unidad_medida}` },
+                        { label: 'ID', value: pesaje.id },
+                    ]} />
 
                     <ControlledInput
                         control={form.control}
@@ -90,6 +95,10 @@ export function RejectPesajeDialog({
                         type="text"
                         uppercase
                     />
+
+                    <p className="text-sm text-text-muted">
+                        El pesaje queda fuera de la inspección del lote. Esta acción no se puede deshacer.
+                    </p>
                 </form>
             </FormProvider>
         </CustomDialog >

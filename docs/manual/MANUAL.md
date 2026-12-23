@@ -433,7 +433,7 @@ La báscula controla el peso **bruto**. Por eso un pesaje aprobado en la báscul
 
 ### 4.3 Peso sobre el máximo: el Bloqueo Crítico
 
-Cuando un peso estable supera el máximo del lote, el sistema no deja seguir sin la autorización de un supervisor. Se abre el diálogo **Bloqueo Crítico**.
+Cuando un peso estable supera el máximo del lote, el sistema no deja seguir sin la autorización de un supervisor. Se abre el diálogo **Bloqueo Crítico**, que muestra el peso, cuánto se pasa del máximo y dónde queda frente al rango del lote.
 
 ![Bloqueo Crítico](capturas/4-3-bloqueo-critico.png)
 
@@ -481,6 +481,8 @@ Todo pesaje guardado se cierra imprimiendo su ticket. **El ticket es obligatorio
 
 *El diálogo del ticket, que se abre después de cada pesaje.*
 
+El diálogo muestra el peso neto, el peso bruto, la tara y el lote, para compararlos con el ticket impreso.
+
 1. Pulse **Imprimir ticket**. El botón dice *"Abriendo impresión…"* mientras se prepara el ticket.
 2. Se abre el diálogo de impresión del navegador. Elija la impresora de etiquetas y pulse **Imprimir**.
 3. Verifique que el ticket salió de la impresora y péguelo en el bulto.
@@ -493,7 +495,7 @@ Si el ticket no salió bien, pulse **Volver a imprimir** antes de **Ya lo imprim
 **Qué pasa si…**
 
 - **La impresión falla.** Aparece un aviso en rojo y el diálogo muestra *"No se pudo abrir la impresión de la etiqueta. Reintentá."* Pulse **Reintentar impresión**.
-- **La impresión falla dos veces seguidas.** Aparece el botón **Continuar sin imprimir**. Úselo solo si no hay forma de imprimir, por ejemplo si el servicio de tickets está caído. El pesaje ya quedó guardado, pero el bulto queda sin etiqueta: avísele a su supervisor.
+- **La impresión falla dos veces seguidas.** Aparece el botón **Continuar sin imprimir**. Úselo solo si no hay forma de imprimir, por ejemplo si el servicio de tickets está caído. El pesaje ya quedó guardado, pero el bulto queda sin etiqueta: avísele a su supervisor. El ticket se puede descargar después desde los pesajes del lote (vea el [capítulo 4.6](#cap-4-6)).
 
 <a id="cap-4-5"></a>
 
@@ -1133,3 +1135,4 @@ Esta tabla muestra qué pantallas y acciones tiene cada rol en esta versión del
 - Capítulo 8: la sesión se mantiene abierta mientras se use el sistema, sin volver a ingresar cada jornada. Se explican los motivos por los que el sistema lo devuelve a la pantalla de ingreso, y qué hacer si al ingresar aparece "El usuario esta inactivo".
 - Sección 4.1: después de guardar un pesaje, el siguiente empieza recién cuando se retira el producto de la báscula. Si el indicador deja de enviar el peso, la muestra en pantalla se descarta y no se puede registrar hasta que la señal vuelva.
 - Sección 2.2: al autorizar una báscula nueva, el sistema la detecta solo (**Detectando la báscula…**) y muestra la lectura para compararla con el indicador antes de **Usar esta báscula**. Cada báscula de la lista tiene **Volver a detectar**. Sección 4.1: si la báscula pesa en otra unidad que el lote, no se puede registrar el pesaje. Nueva sección 4.9: **Configurar a mano**, para una báscula que no se reconoce sola. Capítulo 8: "No se pudo reconocer la báscula" y "La báscula pesa en otra unidad".
+- Los diálogos tienen un diseño nuevo: un ícono que indica de qué se trata, los datos a la vista y los botones del mismo tamaño. Sección 4.3: el **Bloqueo Crítico** muestra el peso frente al rango del lote. Sección 4.4: el diálogo del ticket muestra el peso neto, el peso bruto, la tara y el lote.

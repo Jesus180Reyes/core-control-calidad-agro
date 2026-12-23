@@ -36,6 +36,7 @@ export function AiSummaryDialog({
             open={lote !== null}
             onOpenChange={(open) => !open && onClose()}
             title="Resumen del lote"
+            icon={Sparkles}
             description={
                 lote
                     ? `Resumen generado por IA del lote "${lote.nombre_lote}".`

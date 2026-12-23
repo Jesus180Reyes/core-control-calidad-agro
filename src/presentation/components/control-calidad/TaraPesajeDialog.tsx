@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Scale } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
+import { cn } from '#/lib/utils'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
@@ -82,8 +84,8 @@ export function TaraPesajeDialog({
             open={open}
             onOpenChange={onOpenChange}
             title="Tara del envase"
-            description="Ingresá la tara para registrar el pesaje. El peso neto se calcula con el peso bruto ya confirmado por la báscula."
-            size="sm"
+            description="El peso neto se calcula con el peso bruto ya confirmado por la báscula."
+            icon={Scale}
             footer={
                 <>
                     <CustomButton
@@ -117,6 +119,7 @@ export function TaraPesajeDialog({
                     control={form.control}
                     name="tara"
                     label={`Tara (${unidad})`}
+                    className="[&_input]:h-14 [&_input]:text-2xl! [&_input]:font-bold"
                     placeholder="0.00"
                     type="number"
                     valueAsNumber
@@ -132,31 +135,47 @@ export function TaraPesajeDialog({
                     disabled={guardando}
                 />
 
-                <dl className="space-y-1 rounded-2xl border border-border-ui bg-bg-app px-4 py-3 text-sm">
-                    {reestabilizando && (
-                        <p className="pb-2 text-xs font-semibold text-warning">
-                            El peso cambió — reestabilizando… {tiempoRestante} s
-                        </p>
-                    )}
-                    <div className="flex items-center justify-between">
-                        <dt className="text-text-muted">Peso bruto</dt>
-                        <dd className="font-bold text-text-main">
-                            {pesoBruto === null ? '—' : `${pesoBruto.toFixed(2)} ${unidad}`}
-                        </dd>
-                    </div>
-                    <div className="flex items-center justify-between">
-                        <dt className="text-text-muted">Peso neto</dt>
-                        <dd className="font-black text-text-main">
-                            {pesoNeto === null ? '—' : `${pesoNeto.toFixed(2)} ${unidad}`}
-                        </dd>
-                    </div>
-                    {supervisor !== null && (
-                        <p className="pt-2 text-xs font-semibold text-text-muted">
-                            Autorizado por {supervisor}
-                        </p>
-                    )}
+                {reestabilizando && (
+                    <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                        El peso cambió — reestabilizando… {tiempoRestante} s
+                    </p>
+                )}
+
+                <dl className="grid grid-cols-3 divide-x divide-border-ui rounded-2xl border border-border-ui bg-bg-app">
+                    <WeightTerm label="Peso bruto" value={pesoBruto} />
+                    <WeightTerm label="Tara" sign="−" value={tara ?? 0} />
+                    <WeightTerm label="Peso neto" sign="=" value={pesoNeto} highlighted />
                 </dl>
+
+                {supervisor !== null && (
+                    <p className="text-sm font-semibold text-text-muted">
+                        Autorizado por {supervisor}
+                    </p>
+                )}
             </form>
         </CustomDialog>
+    )
+}
+
+interface WeightTermProps {
+    label: string
+    value: number | null
+    sign?: string
+    highlighted?: boolean
+}
+
+function WeightTerm({ label, value, sign, highlighted = false }: WeightTermProps) {
+    return (
+        <div className="min-w-0 px-2.5 py-3 sm:px-3.5">
+            <dt className="text-[13px] text-text-muted">{label}</dt>
+            <dd
+                className={cn(
+                    'text-base whitespace-nowrap tabular-nums sm:text-xl',
+                    highlighted ? 'font-extrabold text-brand' : 'font-semibold text-text-main',
+                )}
+            >
+                {value === null ? '—' : `${sign ? `${sign} ` : ''}${value.toFixed(2)}`}
+            </dd>
+        </div>
     )
 }

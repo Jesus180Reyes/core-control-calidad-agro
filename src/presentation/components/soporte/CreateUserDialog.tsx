@@ -1,3 +1,4 @@
+import { UserPlus } from 'lucide-react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 
@@ -46,6 +47,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
             open={open}
             onOpenChange={handleOpenChange}
             title={data ? 'Usuario creado' : 'Nuevo usuario'}
+            icon={UserPlus}
             description={
                 data
                     ? `Entréguele esta contraseña temporal a ${variables?.complete_name ?? 'el usuario'} junto con su usuario "${variables?.username ?? ''}".`

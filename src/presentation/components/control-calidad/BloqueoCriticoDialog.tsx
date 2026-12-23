@@ -1,25 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
-import { KeyRound, Lock } from 'lucide-react'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
+import { Lock } from 'lucide-react'
+import { Label } from '@/components/ui/label'
+import { WeightRangeBar } from '#/presentation/components/control-calidad/WeightRangeBar'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
+import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { PinInput } from '#/presentation/components/shared/inputs/PinInput'
 
 const LARGO_PIN = 4
+const ID_FORMULARIO = 'form-bloqueo-critico'
+const ID_PIN = 'pin-supervisor'
 
 interface BloqueoCriticoDialogProps {
     isOpen: boolean
+    weight: number
+    min: number
+    max: number
+    unit: string
     onAutorizar: (pin: string) => boolean | Promise<boolean> | void
     onRechazar: () => void
 }
 
 export function BloqueoCriticoDialog({
     isOpen,
+    weight,
+    min,
+    max,
+    unit,
     onAutorizar,
     onRechazar,
 }: BloqueoCriticoDialogProps) {
@@ -59,83 +65,86 @@ export function BloqueoCriticoDialog({
     }
 
     return (
-        <Dialog open={isOpen}>
-            <DialogContent
-                showCloseButton={false}
-                className="max-w-105 rounded-[2.5rem] border-2 border-red-500 bg-surface p-8 shadow-2xl outline-none"
+        <CustomDialog
+            open={isOpen}
+            onOpenChange={() => { }}
+            title="Bloqueo Crítico"
+            description="Peso fuera de los límites de tolerancia. Se requiere autorización de supervisión para continuar."
+            icon={Lock}
+            tone="danger"
+            showCloseButton={false}
+            footer={
+                <>
+                    <CustomButton
+                        type="button"
+                        variant="secondary"
+                        fullWidth={false}
+                        disabled={validando}
+                        onClick={onRechazar}
+                    >
+                        Rechazar Pesaje
+                    </CustomButton>
+                    <CustomButton
+                        type="submit"
+                        form={ID_FORMULARIO}
+                        variant="danger"
+                        fullWidth={false}
+                        isLoading={validando}
+                        disabled={pin.length < LARGO_PIN}
+                    >
+                        Autorizar Lote
+                    </CustomButton>
+                </>
+            }
+        >
+            <form
+                id={ID_FORMULARIO}
+                className="space-y-5"
+                onSubmit={(e) => {
+                    e.preventDefault()
+                    autorizar()
+                }}
             >
-                <DialogHeader className="items-center text-center">
-                    <div className="mb-4 flex size-16 items-center justify-center rounded-2xl bg-red-600 shadow-lg shadow-red-500/20">
-                        <Lock className="size-8 text-white" strokeWidth={2.5} />
-                    </div>
-
-                    <DialogTitle className="text-xl font-black text-text-main">
-                        Bloqueo Crítico
-                    </DialogTitle>
-                    <DialogDescription className="px-2 text-sm leading-relaxed text-text-muted">
-                        Se ha detectado una desviación de peso fuera de los límites de tolerancia.
-                        Se requiere autorización de supervisión para continuar.
-                    </DialogDescription>
-                </DialogHeader>
-
-                <form
-                    className="flex flex-col gap-6"
-                    onSubmit={(e) => {
-                        e.preventDefault()
-                        autorizar()
-                    }}
-                >
-                    <div className="flex flex-col gap-2">
-                        <span className="flex items-center gap-2 px-2 text-[11px] font-bold uppercase tracking-widest text-text-muted">
-                            <KeyRound className={`size-4 ${error ? 'text-red-500' : ''}`} />
-                            PIN de supervisor
+                <div className="space-y-2">
+                    <p className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-4xl leading-none font-extrabold tabular-nums text-red-700 dark:text-red-400">
+                            {weight.toFixed(2)}
                         </span>
+                        <span className="text-sm font-semibold text-text-main">
+                            {unit}, {Math.max(0, weight - max).toFixed(2)} sobre el máximo
+                        </span>
+                    </p>
+                    <WeightRangeBar weight={weight} min={min} max={max} />
+                </div>
 
-                        <PinInput
-                            ref={pinRef}
-                            value={pin}
-                            onChange={(valor) => {
-                                setPin(valor)
-                                if (error) setError(null)
-                            }}
-                            length={LARGO_PIN}
-                            invalid={error !== null}
-                            autoFocus
-                            masked
-                        />
+                <div className="space-y-2">
+                    <Label htmlFor={ID_PIN} className="text-text-muted">PIN de supervisor</Label>
 
-                        {error && (
-                            <p className="px-2 text-xs font-bold text-red-600 dark:text-red-400">
-                                ⚠️ {error}
-                            </p>
-                        )}
-                    </div>
+                    <PinInput
+                        id={ID_PIN}
+                        ref={pinRef}
+                        value={pin}
+                        onChange={(valor) => {
+                            setPin(valor)
+                            if (error) setError(null)
+                        }}
+                        length={LARGO_PIN}
+                        invalid={error !== null}
+                        autoFocus
+                        masked
+                    />
 
-                    <div className="flex flex-col gap-3">
-                        <CustomButton
-                            type="submit"
-                            variant="danger"
-                            isLoading={validando}
-                            disabled={pin.length < LARGO_PIN}
-                        >
-                            Autorizar Lote
-                        </CustomButton>
+                    {error && (
+                        <p role="alert" className="text-sm font-semibold text-red-700 dark:text-red-400">
+                            {error}
+                        </p>
+                    )}
+                </div>
 
-                        <CustomButton
-                            type="button"
-                            variant="secondary"
-                            disabled={validando}
-                            onClick={onRechazar}
-                        >
-                            Rechazar Pesaje
-                        </CustomButton>
-                    </div>
-                </form>
-
-                <span className="block text-center text-[10px] italic text-text-muted">
+                <p className="text-[13px] text-text-muted">
                     Esta acción será registrada en el historial de auditoría permanente.
-                </span>
-            </DialogContent>
-        </Dialog>
+                </p>
+            </form>
+        </CustomDialog>
     )
 }

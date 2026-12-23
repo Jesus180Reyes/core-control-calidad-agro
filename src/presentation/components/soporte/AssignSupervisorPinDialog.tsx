@@ -1,3 +1,4 @@
+import { KeyRound } from 'lucide-react'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { GeneratedSecret } from '#/presentation/components/soporte/GeneratedSecret'
@@ -30,6 +31,7 @@ export function AssignSupervisorPinDialog({ user, open, onOpenChange }: AssignSu
             open={open}
             onOpenChange={handleOpenChange}
             title={data ? 'PIN asignado' : 'Asignar PIN de supervisor'}
+            icon={KeyRound}
             description={
                 data
                     ? `Entréguele este PIN a ${user.nombre}.`

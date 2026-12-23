@@ -1,12 +1,15 @@
-import { Check, Printer } from 'lucide-react'
+import { Check, Printer, TriangleAlert } from 'lucide-react'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
-import type { PesajeCreado } from '#/presentation/types/pesajes/pesajes.types'
+import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
+import type { WeighingTicket } from '#/presentation/types/pesajes/pesajes.types'
 
 interface PrintTicketDialogProps {
     /** El pesaje que espera su ticket; `null` mantiene el modal cerrado. */
-    pesaje: PesajeCreado | null
+    pesaje: WeighingTicket | null
+    lotName: string
+    unit: string
     /** Se está generando la etiqueta. */
     imprimiendo: boolean
     /** El diálogo del navegador ya se abrió: falta que el operario confirme. */
@@ -35,6 +38,8 @@ interface PrintTicketDialogProps {
  */
 export function PrintTicketDialog({
     pesaje,
+    lotName,
+    unit,
     imprimiendo,
     iniciada,
     fallo,
@@ -57,7 +62,12 @@ export function PrintTicketDialog({
             // Vacío a propósito: el ticket no se cierra con Esc ni con un click afuera.
             onOpenChange={() => { }}
             title="Pesaje registrado exitosamente"
-            size="sm"
+            description={
+                iniciada
+                    ? 'Confirmá que el ticket salió de la impresora para seguir con el próximo bulto.'
+                    : 'Imprimí el ticket antes de retirar el bulto.'
+            }
+            icon={Check}
             showCloseButton={false}
             footer={
                 <>
@@ -77,7 +87,7 @@ export function PrintTicketDialog({
                         fullWidth={false}
                         type="button"
                         isLoading={imprimiendo}
-                        icon={<Printer className="h-5 w-5" />}
+                        icon={puedeOmitir || iniciada ? undefined : <Printer className="h-5 w-5" />}
                         onClick={onImprimir}
                     >
                         {etiquetaDeImpresion}
@@ -97,15 +107,44 @@ export function PrintTicketDialog({
                 </>
             }
         >
-            {iniciada ? (
-                <p className="text-sm text-text-muted">
-                    Confirmá que el ticket salió de la impresora para seguir con el próximo bulto.
-                </p>
-            ) : fallo ? (
-                <p className="text-sm font-semibold text-warning">
-                    No se pudo abrir la impresión de la etiqueta. Reintentá.
-                </p>
-            ) : null}
+            {fallo && !iniciada && (
+                <div
+                    role="alert"
+                    className="mb-5 flex gap-3 rounded-[14px] bg-amber-50 p-3.5 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                >
+                    <TriangleAlert className="size-5.5 shrink-0" aria-hidden />
+                    <div className="min-w-0 space-y-1">
+                        <p className="font-bold">No se pudo abrir la impresión de la etiqueta. Reintentá.</p>
+                        {puedeOmitir && (
+                            <p>
+                                Si continuás sin imprimir, el pesaje queda guardado y el ticket se
+                                puede descargar después desde los pesajes del lote.
+                            </p>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {pesaje && (
+                <div className="space-y-4">
+                    <div className="space-y-1">
+                        <p className="text-sm font-semibold text-text-muted">Peso neto</p>
+                        <p className="flex flex-wrap items-baseline gap-x-2 text-text-main">
+                            <span className="text-5xl leading-none font-extrabold tabular-nums">
+                                {Number(pesaje.peso_neto).toFixed(2)}
+                            </span>
+                            <span className="text-[15px] font-semibold">{unit}</span>
+                        </p>
+                    </div>
+                    <SummaryList
+                        items={[
+                            { label: 'Peso bruto', value: `${pesaje.peso_bruto.toFixed(2)} ${unit}` },
+                            { label: 'Tara', value: `${pesaje.tara.toFixed(2)} ${unit}` },
+                            { label: 'Lote', value: lotName },
+                        ]}
+                    />
+                </div>
+            )}
         </CustomDialog>
     )
 }

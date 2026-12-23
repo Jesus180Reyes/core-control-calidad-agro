@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { FileSpreadsheet, FileText } from 'lucide-react'
+import { FileSpreadsheet, FileText, Download } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { cn } from '#/lib/utils'
@@ -67,6 +67,7 @@ export function DownloadFormatDialog({
             open={open}
             onOpenChange={onOpenChange}
             title={title}
+            icon={Download}
             description={description}
             size={filters ? 'lg' : 'md'}
         >

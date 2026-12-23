@@ -1,3 +1,4 @@
+import { LockKeyhole } from 'lucide-react'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { GeneratedSecret } from '#/presentation/components/soporte/GeneratedSecret'
@@ -32,6 +33,7 @@ export function ResetUserPasswordDialog({ user, open, onOpenChange }: ResetUserP
             open={open}
             onOpenChange={handleOpenChange}
             title={data ? 'Contraseña restablecida' : 'Restablecer contraseña'}
+            icon={LockKeyhole}
             description={
                 data
                     ? `Entréguele esta contraseña temporal a ${user.nombre} junto con su usuario "${user.username}".`

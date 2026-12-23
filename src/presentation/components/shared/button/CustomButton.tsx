@@ -41,6 +41,7 @@ export function CustomButton({
 
     return (
         <button
+            data-variant={variant}
             disabled={isBtnDisabled}
             className={`${baseStyles} ${variantStyles[variant]} ${disabledStyles} ${className}`}
             {...props}

@@ -1,9 +1,11 @@
+import { Ban } from 'lucide-react'
 import { useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import { useRechazarLote } from '#/presentation/hooks/rechazar-lote/useRechazarLote'
 import { rechazarLoteSchema, type RechazarLoteSchema } from '#/presentation/schema/rechazar-lote/rechazarLoteSchema'
@@ -46,9 +48,11 @@ export function RejectLoteDialog({
             open={open}
             onOpenChange={onOpenChange}
             title="Rechazar lote"
-            description={`Se va a rechazar el lote "${lote.nombre_lote}" (ID ${lote.id}). Esta acción no se puede deshacer.`}
+            description={lote.nombre_lote}
+            icon={Ban}
+            tone="danger"
             showCloseButton
-            size="lg"
+            size="md"
             footer={
                 <>
                     <CustomButton
@@ -77,10 +81,11 @@ export function RejectLoteDialog({
                     id="form-rechazar-lote"
                     onSubmit={form.handleSubmit(onSubmit)}
                 >
-                    <p className="text-sm text-text-muted">
-                        Confirmá el rechazo para que el lote y sus pesajes queden fuera
-                        de la inspección.
-                    </p>
+                    <SummaryList items={[
+                        { label: 'Producto', value: lote.producto },
+                        { label: 'Origen', value: lote.origen ?? 'Sin origen' },
+                        { label: 'ID', value: lote.id },
+                    ]} />
 
                     <ControlledInput
                         control={form.control}
@@ -90,6 +95,10 @@ export function RejectLoteDialog({
                         type="text"
                         uppercase
                     />
+
+                    <p className="text-sm text-text-muted">
+                        El lote y sus pesajes quedan fuera de la inspección. Esta acción no se puede deshacer.
+                    </p>
                 </form>
             </FormProvider>
         </CustomDialog>

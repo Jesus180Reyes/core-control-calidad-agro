@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react'
 import { Suspense, useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryErrorResetBoundary } from '@tanstack/react-query'
@@ -51,6 +52,7 @@ export function EditOperadoresClienteDialog({
                     open
                     onOpenChange={onOpenChange}
                     title={DIALOG_TITLE}
+                    icon={Users}
                     showCloseButton
                     size="lg"
                     footer={
@@ -78,7 +80,7 @@ export function EditOperadoresClienteDialog({
         >
             <Suspense
                 fallback={
-                    <CustomDialog open onOpenChange={onOpenChange} title={DIALOG_TITLE} showCloseButton size="lg">
+                    <CustomDialog open onOpenChange={onOpenChange} title={DIALOG_TITLE} icon={Users} showCloseButton size="lg">
                         <LoadingState size="sm" className="py-10" />
                     </CustomDialog>
                 }
@@ -121,6 +123,7 @@ function EditOperadoresClienteForm({
             open
             onOpenChange={onOpenChange}
             title={DIALOG_TITLE}
+            icon={Users}
             description={`Los operadores que quite dejarán de ver a ${cliente.nombre} en su lista de clientes.`}
             showCloseButton
             size="lg"

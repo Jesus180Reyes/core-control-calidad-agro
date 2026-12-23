@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { LoaderCircle, Unplug } from 'lucide-react'
+import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
+import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
 import type { EstadoBascula, InfoDesconexion, MotivoDesconexion } from '#/presentation/types/control-calidad/bascula.types'
 
 interface AlertaDesconexionBasculaProps {
@@ -134,101 +137,55 @@ export function AlertaDesconexionBascula({
 
     const copy = COPY_POR_MOTIVO[desconexion.motivo]
     const reconectando = estado === 'reconectando' || estado === 'conectando'
-    const esAdvertencia = desconexion.recuperable
-
-    const colorAcento = esAdvertencia
-        ? { borde: 'border-amber-500', fondoIcono: 'bg-amber-500', sombra: 'shadow-amber-500/20', texto: 'text-amber-600 dark:text-amber-500' }
-        : { borde: 'border-red-500', fondoIcono: 'bg-red-600', sombra: 'shadow-red-500/20', texto: 'text-red-600 dark:text-red-500' }
 
     return (
-        <Dialog open onOpenChange={(abierto) => { if (!abierto) onCerrar() }}>
-            <DialogContent
-                showCloseButton={false}
-                className={`max-w-[460px] rounded-[2.5rem] border-2 ${colorAcento.borde} bg-white dark:bg-zinc-950 p-8 shadow-2xl outline-none`}
-            >
-                <DialogHeader className="hidden">
-                    <DialogTitle>{copy.titulo}</DialogTitle>
-                </DialogHeader>
-
-                <div className="flex flex-col items-center text-center">
-                    <div className={`w-16 h-16 ${colorAcento.fondoIcono} rounded-2xl flex items-center justify-center shadow-lg ${colorAcento.sombra} mb-6 animate-pulse`}>
-                        <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3m8.293 8.293l1.414 1.414" />
-                        </svg>
-                    </div>
-
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2">
-                        {copy.titulo}
-                    </h3>
-                    <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed px-2 mb-5">
-                        {desconexion.mensaje}
+        <CustomDialog
+            open
+            onOpenChange={(abierto) => { if (!abierto) onCerrar() }}
+            title={copy.titulo}
+            description={desconexion.mensaje}
+            icon={Unplug}
+            tone={desconexion.recuperable ? 'warning' : 'danger'}
+            showCloseButton={false}
+            footer={
+                <>
+                    <CustomButton type="button" fullWidth={false} className="order-last" onClick={onReintentar}>
+                        Reintentar conexión
+                    </CustomButton>
+                    <CustomButton type="button" variant="secondary" fullWidth={false} onClick={onCerrar}>
+                        Entendido, seguir sin báscula
+                    </CustomButton>
+                </>
+            }
+        >
+            <div className="space-y-4 text-sm">
+                {desconexion.interrumpioPesaje && (
+                    <p className="rounded-[14px] bg-red-50 p-3.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-400">
+                        El pesaje en curso quedó invalidado. Retire el producto, reconecte la báscula y repita la muestra.
                     </p>
+                )}
 
-                    {desconexion.interrumpioPesaje && (
-                        <div className="w-full rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/20 px-4 py-3 mb-5">
-                            <p className="text-xs font-bold text-red-700 dark:text-red-400 leading-relaxed">
-                                El pesaje en curso quedó invalidado. Retire el producto, reconecte la báscula y repita la muestra.
-                            </p>
-                        </div>
-                    )}
+                <SummaryList
+                    items={[
+                        { label: 'Hora del corte', value: desconexion.hora },
+                        { label: 'Última lectura', value: `${desconexion.pesoAlDesconectar.toLocaleString('es-HN')} g` },
+                    ]}
+                />
 
-                    <div className="w-full grid grid-cols-2 gap-3 mb-6">
-                        <DatoAviso etiqueta="Hora del corte" valor={desconexion.hora} />
-                        <DatoAviso
-                            etiqueta="Última lectura"
-                            valor={`${desconexion.pesoAlDesconectar.toLocaleString('es-HN')} g`}
-                        />
-                    </div>
+                <p className="font-medium text-text-main">{copy.accion}</p>
 
-                    <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed px-2 mb-6">
-                        {copy.accion}
+                {reconectando && (
+                    <p role="status" className="flex items-center gap-2 font-bold text-text-main">
+                        <LoaderCircle className="size-4 animate-spin" aria-hidden />
+                        Reintentando conexión ({intentoReconexion}/{maxIntentos})
                     </p>
+                )}
 
-                    {reconectando && (
-                        <div className={`flex items-center justify-center gap-2 mb-5 text-xs font-black uppercase tracking-wider ${colorAcento.texto}`}>
-                            <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                            </svg>
-                            Reintentando conexión ({intentoReconexion}/{maxIntentos})
-                        </div>
-                    )}
-
-                    <div className="w-full space-y-3">
-                        <button
-                            onClick={onReintentar}
-                            className="w-full bg-[#2E6B45] hover:bg-[#215736] text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] cursor-pointer"
-                        >
-                            Reintentar conexión
-                        </button>
-
-                        <button
-                            onClick={onCerrar}
-                            className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all hover:bg-slate-100 dark:hover:bg-zinc-800/80 active:scale-[0.98] cursor-pointer"
-                        >
-                            Entendido, seguir sin báscula
-                        </button>
-                    </div>
-
-                    <span className="text-[10px] italic text-slate-400 dark:text-zinc-500 mt-6 block">
-                        No registre pesajes manualmente sin verificar antes el estado del equipo.
-                    </span>
-                </div>
-            </DialogContent>
-        </Dialog>
-    )
-}
-
-function DatoAviso({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-    return (
-        <div className="rounded-2xl border border-slate-100 dark:border-zinc-800/80 bg-slate-50/60 dark:bg-zinc-900 px-4 py-3">
-            <span className="block text-[10px] font-bold tracking-widest text-slate-400 dark:text-zinc-500 uppercase mb-1">
-                {etiqueta}
-            </span>
-            <span className="block text-sm font-black text-slate-800 dark:text-zinc-200">
-                {valor}
-            </span>
-        </div>
+                <p className="text-[13px] text-text-muted">
+                    No registre pesajes manualmente sin verificar antes el estado del equipo.
+                </p>
+            </div>
+        </CustomDialog>
     )
 }
 

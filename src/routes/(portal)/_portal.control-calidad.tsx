@@ -131,6 +131,8 @@ function ControlCalidadPage() {
 
             <PrintTicketDialog
                 pesaje={impresion.pesaje}
+                lotName={operacion.lote}
+                unit={parametros.unidad}
                 imprimiendo={impresion.imprimiendo}
                 iniciada={impresion.iniciada}
                 fallo={impresion.fallo}
@@ -142,6 +144,10 @@ function ControlCalidadPage() {
 
             <BloqueoCriticoDialog
                 isOpen={bloqueo.mostrar}
+                weight={scale.pesoActual}
+                min={parametros.minimo}
+                max={parametros.maximo}
+                unit={parametros.unidad}
                 onAutorizar={bloqueo.handleAutorizar}
                 onRechazar={bloqueo.handleRechazar}
             />

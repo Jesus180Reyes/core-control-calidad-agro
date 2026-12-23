@@ -72,7 +72,7 @@ Esta lista es el checklist de quien toma las capturas. Si un cambio modifica una
 | Archivo | Qué tiene que verse | Estado |
 | --- | --- | --- |
 | `3-1-login.png` | La pantalla de ingreso. | Pendiente |
-| `3-2-password-vencida.png` | El diálogo de renovación con su checklist de reglas. | Pendiente |
+| `3-2-password-vencida.png` | El diálogo de renovación con su checklist de reglas. | Rehacer |
 | `3-3-portada.png` | La portada con el menú lateral de un `ADMIN`. | Pendiente |
 | `3-4-ajustes.png` | Ajustes: perfil, apariencia y sesión. | Pendiente |
 | `4-1-seleccion-cliente.png` | La grilla de clientes de **Registrar Pesaje**. | Pendiente |
@@ -80,9 +80,9 @@ Esta lista es el checklist de quien toma las capturas. Si un cambio modifica una
 | `4-1-bascula-conectar.png` | La báscula antes de conectar, con el selector de puerto. | Rehacer |
 | `4-1-bascula-estable.png` | Un peso estable dentro del rango. | Rehacer |
 | `4-1-tara.png` | El diálogo de tara. | Pendiente |
-| `4-3-bloqueo-critico.png` | El Bloqueo Crítico pidiendo el PIN. | Pendiente |
-| `4-3-tara-autorizada.png` | La tara con "Autorizado por …". | Pendiente |
-| `4-4-ticket.png` | El modal **Imprimir ticket**. | Pendiente |
+| `4-3-bloqueo-critico.png` | El Bloqueo Crítico pidiendo el PIN. | Rehacer |
+| `4-3-tara-autorizada.png` | La tara con "Autorizado por …". | Rehacer |
+| `4-4-ticket.png` | El modal **Imprimir ticket**. | Rehacer |
 | `4-5-crear-cliente.png` | El formulario de cliente nuevo. | Rehacer |
 | `4-5-crear-lote.png` | El formulario de lote nuevo. | Pendiente |
 | `4-6-inspeccion-clientes.png` | La tabla paginada de inspección de clientes. | Rehacer |

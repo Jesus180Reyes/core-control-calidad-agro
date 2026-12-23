@@ -1,3 +1,4 @@
+import { Ban } from 'lucide-react'
 import { useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form'
@@ -54,6 +55,8 @@ export function VoidDocumentoFiscalDialog({
             open={open}
             onOpenChange={onOpenChange}
             title="Anular documento fiscal"
+            icon={Ban}
+            tone="danger"
             description={`Se va a anular el ${documento.tipo_documento.toLowerCase()} "${documento.numero_completo}" de ${documento.cliente}. Esta acción no se puede deshacer.`}
             showCloseButton
             size="lg"

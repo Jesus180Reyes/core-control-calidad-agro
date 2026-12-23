@@ -32,6 +32,11 @@ export interface PesajeCreado {
     fuera_de_rango: boolean
 }
 
+export interface WeighingTicket extends PesajeCreado {
+    peso_bruto: number
+    tara: number
+}
+
 export interface CrearPesajeResponse {
     ok: boolean
     msg: string
