@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, TriangleAlert } from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
+import { Notice } from '#/presentation/components/shared/Notice'
 
 const CONFIRMACION_COPIADO_MS = 2000
 
@@ -61,13 +62,11 @@ export function GeneratedSecret({ label, value, hint }: GeneratedSecretProps) {
                 </div>
             </div>
 
-            <div className="flex gap-3 rounded-2xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-                <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-                <p>
-                    <span className="font-bold">Se muestra una sola vez.</span> Al cerrar este
-                    diálogo no se puede volver a consultar. {hint}
-                </p>
-            </div>
+            <Notice
+                tone="warning"
+                title="Se muestra una sola vez."
+                description={`Al cerrar este diálogo no se puede volver a consultar. ${hint}`}
+            />
         </div>
     )
 }

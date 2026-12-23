@@ -1,6 +1,7 @@
 import { KeyRound } from 'lucide-react'
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { Notice } from '#/presentation/components/shared/Notice'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import { useRenewPassword, type RenewPasswordRule } from '#/presentation/hooks/auth/useRenewPassword'
 
@@ -115,13 +116,7 @@ export function ExpiredPasswordDialog({
                 <RulesChecklist rules={rules} />
 
                 {errorRenovacion && (
-                    <div
-                        role="alert"
-                        className="flex items-start gap-2.5 bg-rose-50 dark:bg-rose-950/25 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-900/60 rounded-xl px-3.5 py-3 text-sm font-semibold"
-                    >
-                        <IconoAlerta />
-                        <span className="leading-snug whitespace-pre-line">{errorRenovacion}</span>
-                    </div>
+                    <Notice role="alert" tone="danger" title={errorRenovacion} />
                 )}
             </form>
         </CustomDialog>
@@ -158,15 +153,6 @@ function IconoRegla({ met }: { met: boolean }) {
     return (
         <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="7" />
-        </svg>
-    )
-}
-
-function IconoAlerta() {
-    return (
-        <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path strokeLinecap="round" d="M12 8v4.5M12 16h.01" />
         </svg>
     )
 }

@@ -3,6 +3,7 @@ import type { Control } from 'react-hook-form'
 
 import { ExpiredPasswordDialog } from '#/presentation/components/auth/ExpiredPasswordDialog'
 import { BrandLogo } from '#/presentation/components/shared/BrandLogo'
+import { Notice } from '#/presentation/components/shared/Notice'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import type { LoginFormValues } from '#/presentation/hooks/auth/loginSchema'
 import type { ExpiredCredentials } from '#/presentation/hooks/auth/useLogin'
@@ -129,13 +130,7 @@ export function LoginCard({
                             </label>
 
                             {errorLogin && (
-                                <div
-                                    role="alert"
-                                    className="flex items-start gap-2.5 rounded-2xl border border-rose-600/20 bg-rose-600/8 px-4 py-3 text-sm font-medium text-rose-600 dark:border-rose-400/25 dark:bg-rose-400/10 dark:text-rose-400"
-                                >
-                                    <AlertIcon />
-                                    <span className="leading-snug">{errorLogin}</span>
-                                </div>
+                                <Notice role="alert" tone="danger" title={errorLogin} />
                             )}
 
                             <button
@@ -177,15 +172,6 @@ function LockIcon() {
         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
             <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
             <path strokeLinecap="round" d="M8 10.5V7a4 4 0 118 0v3.5" />
-        </svg>
-    )
-}
-
-function AlertIcon() {
-    return (
-        <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path strokeLinecap="round" d="M12 8v4.5M12 16h.01" />
         </svg>
     )
 }

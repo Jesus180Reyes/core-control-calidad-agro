@@ -182,7 +182,7 @@ Arriba a la derecha de la pantalla de pesaje, una etiqueta muestra el estado de 
 | **Error de puerto** | No se pudo abrir la conexión con la báscula. | Revisar el cable y pulsar **Reintentar**. Si sigue, desconectar y volver a conectar el cable. |
 | **Navegador no compatible** | El navegador no puede leer la báscula. | Abrir el sistema en Chrome o Edge de escritorio. |
 
-**Mientras la báscula no está en línea, no se pueden registrar pesajes.** Debajo del encabezado aparece una franja que explica el problema, y en verde *"Comunicación con la báscula restablecida."* cuando la conexión vuelve.
+**Mientras la báscula no está en línea, no se pueden registrar pesajes.** Debajo del encabezado aparece una franja que explica el problema, y otra con un ícono verde, *"Comunicación con la báscula restablecida."*, cuando la conexión vuelve.
 
 **Si la conexión se corta**, el sistema avisa de tres formas para que lo note aunque no esté mirando la pantalla: emite tres pitidos, hace parpadear el título de la pestaña del navegador y abre un aviso con:
 
@@ -377,7 +377,7 @@ La pantalla de pesaje tiene tres partes:
 8. Revise el **Peso bruto** (el que leyó la báscula) y el **Peso neto** (el bruto menos la tara).
 9. Pulse **Guardar pesaje**.
 
-Cuando el pesaje se guarda, aparece un aviso en verde y se abre el diálogo del ticket. Siga el [capítulo 4.4](#cap-4-4).
+Cuando el pesaje se guarda, aparece un aviso con un ícono verde y se abre el diálogo del ticket. Siga el [capítulo 4.4](#cap-4-4).
 
 10. Retire el producto de la plataforma. El pesaje siguiente empieza recién cuando la báscula vuelve a marcar vacío, así un mismo bulto no se registra dos veces.
 
@@ -390,10 +390,10 @@ Cuando el pesaje se guarda, aparece un aviso en verde y se abre el diálogo del 
 - **El peso está por debajo del mínimo.** La lectura dice **Desviado** y aparece *"Falta producto: el peso está por debajo del mínimo del lote."* Agregue producto hasta entrar en el rango.
 - **El peso está por encima del máximo.** Se abre el **Bloqueo Crítico**. Siga el [capítulo 4.3](#cap-4-3).
 - **La tara no es válida.** El diálogo lo indica: *"Tara requerida"*, *"La tara no puede ser negativa"* o *"La tara debe ser menor al peso bruto"*.
-- **Las observaciones son muy largas.** Al pulsar **Guardar pesaje** aparece un aviso en rojo: *"Las observaciones no pueden superar los 500 caracteres"*. El pesaje no se guarda y el diálogo sigue abierto con lo que escribió, para que pueda acortarlas.
+- **Las observaciones son muy largas.** Al pulsar **Guardar pesaje** aparece un aviso con un ícono rojo: *"Las observaciones no pueden superar los 500 caracteres"*. El pesaje no se guarda y el diálogo sigue abierto con lo que escribió, para que pueda acortarlas.
 - **El peso cambia con el diálogo de tara abierto.** El diálogo muestra *"El peso cambió — reestabilizando…"* y no permite guardar hasta que el peso vuelva a quedar estable.
 - **Quiere descartar la muestra.** Pulse **Cancelar** en el diálogo de tara. No se guarda nada y la báscula vuelve a estabilizar.
-- **No se pudo guardar.** Aparece un aviso en rojo con el motivo. El diálogo de tara sigue abierto para que pueda reintentar.
+- **No se pudo guardar.** Aparece un aviso con un ícono rojo y el motivo. El diálogo de tara sigue abierto para que pueda reintentar.
 
 Para cambiar de cliente o de lote, use la flecha de arriba a la izquierda, que vuelve a la lista de clientes, o pulse los pasos **Cliente** o **Lote**.
 
@@ -494,7 +494,7 @@ Si el ticket no salió bien, pulse **Volver a imprimir** antes de **Ya lo imprim
 
 **Qué pasa si…**
 
-- **La impresión falla.** Aparece un aviso en rojo y el diálogo muestra *"No se pudo abrir la impresión de la etiqueta. Reintentá."* Pulse **Reintentar impresión**.
+- **La impresión falla.** Aparece un aviso con un ícono rojo y el diálogo muestra *"No se pudo abrir la impresión de la etiqueta. Reintentá."* Pulse **Reintentar impresión**.
 - **La impresión falla dos veces seguidas.** Aparece el botón **Continuar sin imprimir**. Úselo solo si no hay forma de imprimir, por ejemplo si el servicio de tickets está caído. El pesaje ya quedó guardado, pero el bulto queda sin etiqueta: avísele a su supervisor. El ticket se puede descargar después desde los pesajes del lote (vea el [capítulo 4.6](#cap-4-6)).
 
 <a id="cap-4-5"></a>
@@ -859,7 +859,7 @@ Lo que tiene que saber:
 
 **Qué pasa si…**
 
-- **Aparece un aviso en rojo al guardar**, por ejemplo porque otra persona rechazó al cliente mientras usted lo editaba. El diálogo sigue abierto y no se guardó nada. Lea el aviso, cierre el diálogo con **Cancelar** y revise el cliente.
+- **Aparece un aviso con un ícono rojo al guardar**, por ejemplo porque otra persona rechazó al cliente mientras usted lo editaba. El diálogo sigue abierto y no se guardó nada. Lea el aviso, cierre el diálogo con **Cancelar** y revise el cliente.
 - **Aparece "No se pudo cargar el catálogo de productos."** Pulse **Reintentar**. Si sigue sin cargar, pulse **Cerrar** e intente más tarde.
 
 <a id="cap-5-7"></a>
@@ -887,7 +887,7 @@ Lo que tiene que saber:
 
 **Qué pasa si…**
 
-- **Aparece un aviso en rojo al guardar**, por ejemplo porque otra persona rechazó al cliente mientras usted lo editaba. El diálogo sigue abierto y no se guardó nada. Lea el aviso, cierre el diálogo con **Cancelar** y revise el cliente.
+- **Aparece un aviso con un ícono rojo al guardar**, por ejemplo porque otra persona rechazó al cliente mientras usted lo editaba. El diálogo sigue abierto y no se guardó nada. Lea el aviso, cierre el diálogo con **Cancelar** y revise el cliente.
 - **Aparece "No se pudieron cargar los operadores del cliente."** Pulse **Reintentar**. Si sigue sin cargar, pulse **Cerrar** e intente más tarde.
 
 <div style="page-break-after: always"></div>
@@ -1124,6 +1124,7 @@ Esta tabla muestra qué pantallas y acciones tiene cada rol en esta versión del
 - Sección 5.3: si Agri no entiende del todo una pregunta, propone dos o tres preguntas más concretas debajo de su respuesta, que se envían con solo pulsarlas.
 - Sección 5.3: mientras Agri responde, la flecha de enviar se convierte en un cuadrado que detiene la respuesta y devuelve la pregunta al recuadro; si la respuesta tarda, Agri avisa que está consultando los datos.
 - Sección 5.3: las tablas en las respuestas de Agri y en el resumen de lotes se muestran en un recuadro, con los títulos de las columnas resaltados y las filas alternadas.
+- Los avisos tienen un diseño nuevo en toda la aplicación: una tarjeta con el ícono en un cuadro de color, verde si salió bien, rojo si falló y ámbar si hay que prestar atención.
 - Sección 5.4: el Mirador se actualiza cada 30 a 40 segundos, en vez de cada uno o dos minutos, y el indicador **En vivo** avisa a los 2 minutos sin actualizar, en vez de a los 4.
 - Secciones 4.5 y 4.6: el campo **RTN** del cliente ahora se llama **Identificación fiscal**, en el formulario de cliente nuevo y en los filtros de **Clientes**.
 - Sección 4.6: los lotes finalizados se pueden filtrar por nombre de lote, producto, origen y fecha de finalización.

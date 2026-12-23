@@ -1,7 +1,8 @@
-import { Check, Printer, TriangleAlert } from 'lucide-react'
+import { Check, Printer } from 'lucide-react'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
+import { Notice } from '#/presentation/components/shared/Notice'
 import { SummaryList } from '#/presentation/components/shared/dialog/SummaryList'
 import type { WeighingTicket } from '#/presentation/types/pesajes/pesajes.types'
 
@@ -108,21 +109,17 @@ export function PrintTicketDialog({
             }
         >
             {fallo && !iniciada && (
-                <div
+                <Notice
                     role="alert"
-                    className="mb-5 flex gap-3 rounded-[14px] bg-amber-50 p-3.5 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
-                >
-                    <TriangleAlert className="size-5.5 shrink-0" aria-hidden />
-                    <div className="min-w-0 space-y-1">
-                        <p className="font-bold">No se pudo abrir la impresión de la etiqueta. Reintentá.</p>
-                        {puedeOmitir && (
-                            <p>
-                                Si continuás sin imprimir, el pesaje queda guardado y el ticket se
-                                puede descargar después desde los pesajes del lote.
-                            </p>
-                        )}
-                    </div>
-                </div>
+                    tone="warning"
+                    className="mb-5"
+                    title="No se pudo abrir la impresión de la etiqueta. Reintentá."
+                    description={
+                        puedeOmitir
+                            ? 'Si continuás sin imprimir, el pesaje queda guardado y el ticket se puede descargar después desde los pesajes del lote.'
+                            : undefined
+                    }
+                />
             )}
 
             {pesaje && (

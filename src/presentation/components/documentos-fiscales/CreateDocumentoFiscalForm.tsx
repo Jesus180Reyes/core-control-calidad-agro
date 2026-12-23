@@ -1,12 +1,13 @@
 import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
-import { AlertCircle, Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { ControlledDatePicker } from '#/presentation/components/shared/inputs/ControlledDatePicker'
 import { ControlledInput } from '#/presentation/components/shared/inputs/ControlledInput'
 import { ControlledSelector } from '#/presentation/components/shared/inputs/ControlledSelector'
 import { LoadingState } from '#/presentation/components/shared/LoadingState'
+import { Notice } from '#/presentation/components/shared/Notice'
 import { useGetCatalogosUnidadMedida } from '#/presentation/hooks/catalogos/useGetCatalogosUnidadMedida'
 import { useClientInspection } from '#/presentation/hooks/inspeccion-clientes/useClientInspection'
 import type { CreateDocumentoFiscalFormValues } from '#/presentation/schema/documentos-fiscales/create-documento-fiscal-schema'
@@ -490,15 +491,7 @@ function FormSection({
 function SectionError({ message }: { message?: string }) {
     if (!message) return null
 
-    return (
-        <p
-            role="alert"
-            className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-500"
-        >
-            <AlertCircle className="size-4 shrink-0" />
-            {message}
-        </p>
-    )
+    return <Notice role="alert" tone="danger" title={message} />
 }
 
 interface FormRowProps {

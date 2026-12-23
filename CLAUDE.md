@@ -286,6 +286,10 @@ react-hook-form + zod (`@hookform/resolvers`) a través de los wrappers `Control
 
 Un diálogo nuevo se arma con `CustomDialog` (`components/shared/dialog/`): `icon`, `tone` (`brand`, `danger`, `warning`), `title`, `description` y `footer`. Los datos de lo que se confirma van en un `SummaryList`. El pie reparte el ancho en partes iguales, así que los `CustomButton` van directo adentro del fragmento de `footer`, sin un `div` alrededor. `components/ui/dialog.tsx` no se edita: el fondo oscuro sale de una regla sobre `[data-slot='dialog-overlay']` en `styles.css`. La excepción es `ScaleConnectedDialog`, que tiene su propia animación.
 
+## Avisos
+
+Un aviso dentro de una pantalla o de un diálogo se pinta con `Notice` (`components/shared/Notice.tsx`), no con un `div` de color a mano: `tone` (`success`, `danger`, `warning`, `neutral`), `title`, `description` y `onRetry`. `variant="card"` es la franja de una pantalla (la de la báscula) y `soft`, el default, va dentro de diálogos y formularios. Los colores por tono viven en `noticeTones.ts` y los comparte el `<Toaster />` de `components/ui/sonner.tsx`, así que se cambian en un solo lugar.
+
 ## Tablas
 
 `presentation/components/shared/table/DataTable.tsx` es la forma de pintar una tabla nueva. Corre sobre **TanStack Table v9** (`useTable`, `tableFeatures`, `<table.FlexRender>`) montado sobre la primitiva `components/ui/table.tsx` de shadcn, que **no se edita**: los tokens del proyecto se le pasan por `className` desde el `DataTable`. Los ejemplos de data-table que circulan por internet son de v8 (`useReactTable`, `getCoreRowModel`, `flexRender`, `declare module` para la `meta`) y **no compilan** acá; la referencia son las skills que el propio paquete trae en `node_modules/@tanstack/react-table/skills/` y `node_modules/@tanstack/table-core/skills/`.
