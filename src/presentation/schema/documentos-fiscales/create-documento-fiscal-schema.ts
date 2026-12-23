@@ -44,7 +44,8 @@ export const createDocumentoFiscalSchema = z.object({
         .string({ error: 'Numero de documento requerido' })
         .trim()
         .min(1, 'El numero de documento es requerido')
-        .max(50, 'El numero de documento no puede exceder los 50 caracteres'),
+        .max(50, 'El numero de documento no puede exceder los 50 caracteres')
+        .regex(/^\d{3}-\d{3}-\d{2}-\d{8}$/, 'El número debe tener el formato 000-001-01-00000001'),
     autorizacion:
         z.string().trim().min(1, 'La autorizacion no puede ir vacia').max(100, 'La autorizacion no puede exceder los 100 caracteres').optional(),
 
