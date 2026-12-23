@@ -65,7 +65,7 @@ export function GeneratedSecret({ label, value, hint }: GeneratedSecretProps) {
             <Notice
                 tone="warning"
                 title="Se muestra una sola vez."
-                description={`Al cerrar este diálogo no se puede volver a consultar. ${hint}`}
+                description={`Después no se puede volver a consultar. ${hint}`}
             />
         </div>
     )

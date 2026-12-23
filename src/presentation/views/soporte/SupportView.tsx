@@ -8,22 +8,14 @@ import { CustomButton } from '#/presentation/components/shared/button/CustomButt
 import { ErrorBoundary } from '#/presentation/components/shared/ErrorBoundary'
 import { LoadingState } from '#/presentation/components/shared/LoadingState'
 import { CreateUserDialog } from '#/presentation/components/soporte/CreateUserDialog'
-import type { FiltrosUsuarios } from '#/presentation/schema/soporte/filtrosUsuariosSchema'
-import { SupportUsersFiltersBar } from './SupportUsersFiltersBar'
-import { SupportUsersTable } from './SupportUsersTable'
+import { LeaveSecretDialog } from '#/presentation/components/soporte/LeaveSecretDialog'
+import { useSupportPanel } from '#/presentation/hooks/soporte/useSupportPanel'
+import { SupportWorkspace } from './SupportWorkspace'
 
-/**
- * Pantalla de soporte: el lugar del personal de soporte para gestionar los
- * usuarios del sistema, entre otras tareas.
- *
- * El `<Suspense>` y el `ErrorBoundary` envuelven la tabla y el diálogo de
- * crear usuario (que pide los roles), para que el encabezado quede puesto
- * mientras carga o si falla.
- */
 export function SupportView() {
     const { reset: limpiarErrorDeQuery } = useQueryErrorResetBoundary()
+    const supportPanel = useSupportPanel()
     const [createOpen, setCreateOpen] = useState(false)
-    const [filtros, setFiltros] = useState<FiltrosUsuarios>({})
 
     return (
         <div className="space-y-8">
@@ -34,6 +26,7 @@ export function SupportView() {
                     <CustomButton
                         fullWidth={false}
                         icon={<UserPlus className="size-4" />}
+                        disabled={supportPanel.locked}
                         onClick={() => setCreateOpen(true)}
                     >
                         Crear usuario
@@ -41,9 +34,7 @@ export function SupportView() {
                 }
             />
 
-            <Suspense fallback={<LoadingState />}>
-                <SupportUsersFiltersBar filtros={filtros} onApply={setFiltros} />
-            </Suspense>
+            <LeaveSecretDialog locked={supportPanel.locked} />
 
             <ErrorBoundary
                 fallback={(error, reset) => (
@@ -65,7 +56,7 @@ export function SupportView() {
             >
                 <Suspense fallback={<LoadingState />}>
                     <CreateUserDialog open={createOpen} onOpenChange={setCreateOpen} />
-                    <SupportUsersTable filtros={filtros} />
+                    <SupportWorkspace {...supportPanel} />
                 </Suspense>
             </ErrorBoundary>
         </div>
