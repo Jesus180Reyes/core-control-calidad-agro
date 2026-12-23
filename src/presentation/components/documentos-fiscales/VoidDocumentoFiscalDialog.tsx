@@ -13,7 +13,7 @@ import {
 import type { Documento } from '#/presentation/types/documentos-fiscales/documentos-fiscales-response'
 
 interface VoidDocumentoFiscalDialogProps {
-    documento: Documento
+    documento: Pick<Documento, 'id' | 'tipo_documento' | 'numero_completo' | 'cliente'>
     open: boolean
     onOpenChange: (open: boolean) => void
 }

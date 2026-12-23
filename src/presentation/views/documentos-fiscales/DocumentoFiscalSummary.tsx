@@ -1,119 +1,145 @@
 import { cn } from '#/lib/utils'
-import { formatDate } from '#/presentation/helpers/date/formatDate'
+import { EmptyValue } from '#/presentation/components/documentos-fiscales/DocumentoFiscalCells'
 import { formatDateOnly } from '#/presentation/helpers/date/formatDateOnly'
 import { formatDecimal } from '#/presentation/helpers/number/formatDecimal'
 import { formatMoney } from '#/presentation/helpers/number/formatMoney'
 import { useGetDetalleDocumentoFiscal } from '#/presentation/hooks/documentos-fiscales/useGetDetalleDocumentoFiscal'
 
-const LABEL_CLASS = 'text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted'
-
 interface SummaryField {
     label: string
     value: string | null
     mono?: boolean
+    wide?: boolean
 }
 
 interface DocumentoFiscalSummaryProps {
     documentoId: number
+    className?: string
 }
 
-/**
- * La ficha del documento, arriba de las secciones. Se lee como un comprobante:
- * quién, cuánto y con qué número a la izquierda; el total solo a la derecha, y
- * debajo de la línea punteada el resto de los datos fiscales.
- */
-export function DocumentoFiscalSummary({ documentoId }: DocumentoFiscalSummaryProps) {
+export function DocumentoFiscalSummary({
+    documentoId,
+    className,
+}: DocumentoFiscalSummaryProps) {
     const { documento } = useGetDetalleDocumentoFiscal({ documentoId })
 
     const isVoided = documento.isActive === 0
 
+    const amounts = [
+        { label: 'Exento', value: documento.importe_exento },
+        { label: 'Exonerado', value: documento.importe_exonerado },
+        ...documento.impuestos.flatMap((impuesto) => {
+            const rate = `${Number(impuesto.tarifa)} %`
+
+            return [
+                { label: `Base gravada ${rate}`, value: impuesto.base_gravada },
+                { label: `Impuesto ${rate}`, value: impuesto.impuesto },
+            ]
+        }),
+    ]
+
     const fields: SummaryField[] = [
         { label: 'Emisión', value: formatDateOnly(documento.fecha_emision) },
+        { label: 'Tipo de cambio', value: formatDecimal(documento.tipo_cambio) },
+        { label: 'País destino', value: documento.pais_destino },
+        { label: 'Ref. exención', value: documento.referencia_exencion, mono: true },
+        {
+            label: 'Documento aduanero',
+            value: documento.documento_aduanero,
+            mono: true,
+            wide: true,
+        },
         {
             label: documento.pais.etiqueta_autorizacion,
             value: documento.autorizacion,
             mono: true,
+            wide: true,
         },
-        { label: 'Tipo de cambio', value: formatDecimal(documento.tipo_cambio) },
-        { label: 'Exento', value: formatMoney(documento.importe_exento, documento.moneda) },
-        { label: 'Exonerado', value: formatMoney(documento.importe_exonerado, documento.moneda) },
-        { label: 'País destino', value: documento.pais_destino },
-        { label: 'Ref. exención', value: documento.referencia_exencion, mono: true },
-        { label: 'Documento aduanero', value: documento.documento_aduanero, mono: true },
     ]
 
     return (
-        <article className="animate-in fade-in-0 slide-in-from-bottom-2 rounded-[28px] border border-border-ui/60 bg-surface shadow-clay-card duration-500">
-            <div className="flex flex-col gap-6 p-5 sm:p-7 md:flex-row md:items-end md:justify-between">
-                <div className="min-w-0 space-y-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                        <span className={LABEL_CLASS}>{documento.tipo_documento}</span>
-                        <StatusPill isVoided={isVoided} />
-                    </div>
-
-                    <h2
-                        className={cn(
-                            'break-all font-mono text-2xl font-bold tracking-tight text-text-main sm:text-3xl',
-                            isVoided && 'text-text-muted line-through decoration-destructive/60 decoration-2',
-                        )}
-                    >
-                        {documento.numero_completo}
-                    </h2>
-
-                    <p className="text-sm text-text-muted">
-                        <span className="font-semibold text-text-main">{documento.cliente}</span>
-                        <span aria-hidden className="mx-2 text-border-ui">
-                            /
-                        </span>
-                        {documento.pais.etiqueta_identificacion}{' '}
-                        <span className="font-mono text-text-main">{documento.cliente_rtn}</span>
-                    </p>
+        <aside
+            aria-label="Resumen del documento"
+            className={cn(
+                'space-y-6 rounded-2xl border border-border-ui bg-surface p-6 shadow-clay-card',
+                className,
+            )}
+        >
+            <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-text-muted">
+                    {documento.tipo_documento}
+                    <StatusPill isVoided={isVoided} />
                 </div>
-
-                <div className="shrink-0 rounded-3xl bg-bg-app px-5 py-4 shadow-clay-inset md:min-w-60 md:text-right">
-                    <p className={LABEL_CLASS}>Total</p>
-                    <p className="mt-1.5 text-3xl font-extrabold tracking-tight tabular-nums text-text-main">
-                        <span className="mr-1.5 text-sm font-semibold text-text-muted">
-                            {documento.moneda}
-                        </span>
-                        {formatMoney(documento.total)}
+                <h2
+                    className={cn(
+                        'break-all font-mono text-xl font-bold tracking-tight text-text-main',
+                        isVoided &&
+                            'text-text-muted line-through decoration-destructive/60 decoration-2',
+                    )}
+                >
+                    {documento.numero_completo}
+                </h2>
+                <div className="text-sm">
+                    <p className="font-semibold text-text-main">{documento.cliente}</p>
+                    <p className="text-text-muted">
+                        {documento.pais.etiqueta_identificacion}{' '}
+                        <span className="font-mono">{documento.cliente_rtn}</span>
                     </p>
                 </div>
             </div>
 
-            <div aria-hidden className="mx-5 border-t-2 border-dashed border-border-ui sm:mx-7" />
+            <div
+                className={cn(
+                    'rounded-2xl px-5 py-4',
+                    isVoided ? 'bg-muted' : 'bg-brand-soft',
+                )}
+            >
+                <p
+                    className={cn(
+                        'text-xs font-semibold',
+                        isVoided ? 'text-text-muted' : 'text-brand',
+                    )}
+                >
+                    Total
+                </p>
+                <p className="mt-1 break-words text-2xl font-extrabold tracking-tight tabular-nums text-text-main">
+                    <span className="mr-1.5 text-sm font-semibold">
+                        {documento.moneda}
+                    </span>
+                    {formatMoney(documento.total)}
+                </p>
+            </div>
 
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 p-5 sm:p-7 lg:grid-cols-4">
-                {fields.map((field) => (
-                    <div key={field.label} className="min-w-0 space-y-1">
-                        <dt className={LABEL_CLASS}>{field.label}</dt>
-                        <dd
-                            className={cn(
-                                'truncate text-sm font-semibold tabular-nums text-text-main',
-                                field.mono && 'font-mono font-medium',
-                                !field.value && 'font-normal text-text-muted',
-                            )}
-                            title={field.value ?? undefined}
-                        >
-                            {field.value || '—'}
+            <dl className="space-y-2.5 text-sm">
+                {amounts.map((amount) => (
+                    <div key={amount.label} className="flex justify-between gap-4">
+                        <dt className="text-text-muted">{amount.label}</dt>
+                        <dd className="font-semibold tabular-nums text-text-main">
+                            {formatMoney(amount.value)}
                         </dd>
                     </div>
                 ))}
             </dl>
 
-            {isVoided && (
-                <div className="mx-3 mb-3 rounded-[20px] bg-destructive/6 px-4 py-3.5 sm:mx-4 sm:mb-4 sm:px-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-destructive">
-                        Anulado
-                        {documento.anulado_por && ` por ${documento.anulado_por}`}
-                        {documento.anulado_en && ` · ${formatDate(documento.anulado_en)}`}
-                    </p>
-                    {documento.motivo_anulacion && (
-                        <p className="mt-1 text-sm text-text-main">{documento.motivo_anulacion}</p>
-                    )}
-                </div>
-            )}
-        </article>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border-ui pt-5">
+                {fields.map((field) => (
+                    <div
+                        key={field.label}
+                        className={cn('min-w-0 space-y-1', field.wide && 'col-span-2')}
+                    >
+                        <dt className="text-xs text-text-muted">{field.label}</dt>
+                        <dd
+                            className={cn(
+                                'wrap-anywhere text-sm font-semibold text-text-main',
+                                field.mono && 'font-mono font-medium',
+                            )}
+                        >
+                            <EmptyValue valor={field.value} />
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </aside>
     )
 }
 
@@ -121,14 +147,12 @@ function StatusPill({ isVoided }: { isVoided: boolean }) {
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest',
-                isVoided ? 'bg-destructive/10 text-destructive' : 'bg-brand/10 text-brand',
+                'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold',
+                isVoided
+                    ? 'bg-destructive/10 text-destructive'
+                    : 'bg-brand/10 text-brand',
             )}
         >
-            <span
-                aria-hidden
-                className={cn('size-1.5 rounded-full', isVoided ? 'bg-destructive' : 'bg-brand')}
-            />
             {isVoided ? 'Anulado' : 'Vigente'}
         </span>
     )

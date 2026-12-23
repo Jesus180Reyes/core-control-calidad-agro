@@ -1,97 +1,77 @@
-import { EmptyValue } from '#/presentation/components/documentos-fiscales/DocumentoFiscalCells'
+import { cn } from '#/lib/utils'
+import {
+    DocumentoFiscalSectionCard,
+    EMBEDDED_TABLE_CLASS,
+} from '#/presentation/components/documentos-fiscales/DocumentoFiscalSectionCard'
 import {
     DataTable,
-    HIDE_BELOW_LG,
     type DataTableColumns,
 } from '#/presentation/components/shared/table/DataTable'
-import { formatDate } from '#/presentation/helpers/date/formatDate'
-import { formatDecimal } from '#/presentation/helpers/number/formatDecimal'
 import { formatWeight } from '#/presentation/helpers/number/formatWeight'
+import {
+    getBilledDifference,
+    getBilledTotals,
+    getBilledUnit,
+} from '#/presentation/hooks/documentos-fiscales/billedWeight'
 import { useGetDetalleDocumentoFiscal } from '#/presentation/hooks/documentos-fiscales/useGetDetalleDocumentoFiscal'
 import type { LoteDocumentoFiscal } from '#/presentation/types/documentos-fiscales/detalle-documento-fiscal-response'
 
-function createColumns(): DataTableColumns<LoteDocumentoFiscal> {
-    return [
-        {
-            accessorKey: 'lote_id',
-            header: 'ID',
-            enableSorting: true,
-            meta: { align: 'right' },
-        },
-        {
-            accessorKey: 'nombre_lote',
-            header: 'Lote',
-            enableSorting: true,
-            meta: { cellClassName: 'font-bold whitespace-nowrap' },
-        },
-        {
-            accessorKey: 'producto',
-            header: 'Producto',
-            enableSorting: true,
-        },
-        {
-            accessorKey: 'variedad_o_talla',
-            header: 'Variedad o talla',
-            enableSorting: true,
-        },
-        {
-            accessorKey: 'cantidad',
-            header: 'Cantidad facturada',
-            enableSorting: true,
-            meta: { align: 'right', cellClassName: 'font-semibold' },
-            // Sin `formatWeight`: lo facturado puede venir en cajas o sacos, y
-            // no siempre coincide con el peso del lote.
-            cell: ({ row }) => formatDecimal(row.original.cantidad, 2),
-        },
-        {
-            accessorKey: 'unidad_medida_facturada',
-            header: 'Unidad facturada',
-            cell: ({ row }) => (
-                <EmptyValue valor={row.original.unidad_medida_facturada} />
-            ),
-        },
-        {
-            accessorKey: 'peso_neto_total',
-            header: 'Peso neto total',
-            enableSorting: true,
-            meta: { align: 'right', cellClassName: 'font-extrabold' },
-            cell: ({ row }) =>
-                `${formatWeight(row.original.peso_neto_total)} ${row.original.unidad_medida}`,
-        },
-        {
-            accessorKey: 'pesajes_activos',
-            header: 'Pesajes',
-            enableSorting: true,
-            meta: { align: 'right' },
-        },
-        {
-            accessorKey: 'aprobado_por',
-            header: 'Aprobado por',
-            enableSorting: true,
-            meta: { headerClassName: HIDE_BELOW_LG, cellClassName: HIDE_BELOW_LG },
-        },
-        {
-            accessorKey: 'aprobado_en',
-            header: 'Aprobación',
-            enableSorting: true,
-            meta: { headerClassName: HIDE_BELOW_LG, cellClassName: `whitespace-nowrap ${HIDE_BELOW_LG}` },
-            cell: ({ row }) => formatDate(row.original.aprobado_en),
-        },
-        {
-            accessorKey: 'finalizado_por',
-            header: 'Finalizado por',
-            enableSorting: true,
-            meta: { headerClassName: HIDE_BELOW_LG, cellClassName: HIDE_BELOW_LG },
-        },
-        {
-            accessorKey: 'finalizado_en',
-            header: 'Finalización',
-            enableSorting: true,
-            meta: { headerClassName: HIDE_BELOW_LG, cellClassName: `whitespace-nowrap ${HIDE_BELOW_LG}` },
-            cell: ({ row }) => formatDate(row.original.finalizado_en),
-        },
-    ]
-}
+const COLUMNS: DataTableColumns<LoteDocumentoFiscal> = [
+    {
+        accessorKey: 'nombre_lote',
+        header: 'Lote',
+        enableSorting: true,
+        cell: ({ row }) => (
+            <>
+                <span className="font-bold">{row.original.nombre_lote}</span>
+                <span className="block text-xs text-text-muted">
+                    {[
+                        `ID ${row.original.lote_id}`,
+                        row.original.producto,
+                        row.original.variedad_o_talla,
+                    ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                </span>
+            </>
+        ),
+    },
+    {
+        id: 'cantidad',
+        accessorFn: (lote) => Number(lote.cantidad),
+        header: 'Facturado',
+        enableSorting: true,
+        meta: { align: 'right', cellClassName: 'font-semibold whitespace-nowrap' },
+        cell: ({ row }) =>
+            `${formatWeight(row.original.cantidad)} ${getBilledUnit(row.original)}`,
+    },
+    {
+        id: 'peso_neto_total',
+        accessorFn: (lote) => Number(lote.peso_neto_total),
+        header: 'Peso neto',
+        enableSorting: true,
+        meta: { align: 'right', cellClassName: 'whitespace-nowrap' },
+        cell: ({ row }) =>
+            `${formatWeight(row.original.peso_neto_total)} ${row.original.unidad_medida}`,
+    },
+    {
+        id: 'diferencia',
+        header: 'Diferencia',
+        meta: { align: 'right', cellClassName: 'whitespace-nowrap' },
+        cell: ({ row }) => (
+            <DifferenceValue
+                difference={getBilledDifference(row.original)}
+                unit={row.original.unidad_medida}
+            />
+        ),
+    },
+    {
+        accessorKey: 'pesajes_activos',
+        header: 'Pesajes',
+        enableSorting: true,
+        meta: { align: 'right' },
+    },
+]
 
 interface DocumentoFiscalLotesTableProps {
     documentoId: number
@@ -102,18 +82,83 @@ export function DocumentoFiscalLotesTable({
 }: DocumentoFiscalLotesTableProps) {
     const { documento } = useGetDetalleDocumentoFiscal({ documentoId })
 
-    const columns = createColumns()
+    const totals =
+        documento.lotes.length > 1 ? getBilledTotals(documento.lotes) : null
 
     return (
-        <DataTable
-            data={documento.lotes}
-            columns={columns}
-            getRowId={(lote) => String(lote.lote_id)}
-            defaultSorting={[{ id: 'lote_id', desc: false }]}
-            maxHeight="32rem"
-            emptyTitle="El documento no tiene lotes"
-            emptyDescription="Este documento fiscal se emitió sin lotes asociados."
-            className="animate-in fade-in-0 slide-in-from-bottom-2 duration-500 ease-out"
-        />
+        <DocumentoFiscalSectionCard
+            title="Lotes facturados"
+            description="La cantidad del documento contra el peso neto de sus pesajes."
+        >
+            <DataTable
+                data={documento.lotes}
+                columns={COLUMNS}
+                getRowId={(lote) => String(lote.lote_id)}
+                maxHeight="32rem"
+                emptyTitle="El documento no tiene lotes"
+                emptyDescription="Este documento fiscal se emitió sin lotes asociados."
+                className={EMBEDDED_TABLE_CLASS}
+            />
+
+            {totals && (
+                <dl className="flex flex-wrap justify-end gap-x-8 gap-y-3 border-t border-border-ui bg-bg-app px-6 py-4 text-sm tabular-nums">
+                    <div>
+                        <dt className="text-xs text-text-muted">Total facturado</dt>
+                        <dd className="font-bold text-text-main">
+                            {formatWeight(totals.billed)} {totals.unit}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="text-xs text-text-muted">Total peso neto</dt>
+                        <dd className="font-bold text-text-main">
+                            {formatWeight(totals.weighed)} {totals.unit}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="text-xs text-text-muted">Diferencia</dt>
+                        <dd>
+                            <DifferenceValue
+                                difference={totals.difference}
+                                unit={totals.unit}
+                            />
+                        </dd>
+                    </div>
+                </dl>
+            )}
+        </DocumentoFiscalSectionCard>
+    )
+}
+
+interface DifferenceValueProps {
+    difference: number | null
+    unit: string
+}
+
+function DifferenceValue({ difference, unit }: DifferenceValueProps) {
+    if (difference === null) {
+        return (
+            <span
+                className="text-text-muted"
+                title="La unidad facturada no es la del lote"
+            >
+                —
+            </span>
+        )
+    }
+
+    const isOverbilled = difference > 0
+    const sign = isOverbilled ? '+' : difference < 0 ? '−' : ''
+
+    return (
+        <span
+            className={cn(
+                'font-semibold',
+                isOverbilled ? 'text-warning' : 'text-text-main',
+            )}
+        >
+            {sign}
+            {formatWeight(Math.abs(difference))} {unit}
+            {isOverbilled && ' de más'}
+        </span>
     )
 }

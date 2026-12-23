@@ -1,29 +1,22 @@
 import { Suspense } from 'react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { MousePointerClick } from 'lucide-react'
 
 import { ClientesHeader } from '#/presentation/components/clientes/ClientesHeader'
-import { EmptyState } from '#/presentation/components/shared/EmptyState'
+import { DocumentoFiscalDetailActions } from '#/presentation/components/documentos-fiscales/DocumentoFiscalDetailActions'
 import { LoadingState } from '#/presentation/components/shared/LoadingState'
-import {
-    isDocumentoFiscalSection,
-    type DocumentoFiscalSection,
-} from '#/presentation/types/documentos-fiscales/documento-fiscal-section'
+import { DocumentoFiscalApprovalsTable } from '#/presentation/views/documentos-fiscales/DocumentoFiscalApprovalsTable'
 import { DocumentoFiscalImpuestosTable } from '#/presentation/views/documentos-fiscales/DocumentoFiscalImpuestosTable'
 import { DocumentoFiscalLotesTable } from '#/presentation/views/documentos-fiscales/DocumentoFiscalLotesTable'
-import { DocumentoFiscalSectionTabs } from '#/presentation/views/documentos-fiscales/DocumentoFiscalSectionTabs'
 import { DocumentoFiscalSummary } from '#/presentation/views/documentos-fiscales/DocumentoFiscalSummary'
+import { DocumentoFiscalVoidedNotice } from '#/presentation/views/documentos-fiscales/DocumentoFiscalVoidedNotice'
 
 export const Route = createFileRoute(
     '/(portal)/_portal/ver-detalles-documento-fiscal',
 )({
     validateSearch: (
         search: Record<string, unknown>,
-    ): { documentoId: number; seccion?: DocumentoFiscalSection } => ({
+    ): { documentoId: number } => ({
         documentoId: Number(search.documentoId),
-        seccion: isDocumentoFiscalSection(search.seccion)
-            ? search.seccion
-            : undefined,
     }),
     beforeLoad: ({ search }) => {
         if (!Number.isInteger(search.documentoId)) {
@@ -34,40 +27,37 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
-    const { documentoId, seccion } = Route.useSearch()
+    const { documentoId } = Route.useSearch()
 
     return (
         <div className="space-y-8">
             <ClientesHeader
                 backTo="/administracion-documentos-fiscales"
                 titulo="Detalle del documento fiscal"
-                descripcion="Los impuestos aplicados y los lotes facturados en el documento."
+                descripcion="Los importes, los impuestos y los lotes facturados en el documento."
+                actions={
+                    <Suspense fallback={null}>
+                        <DocumentoFiscalDetailActions documentoId={documentoId} />
+                    </Suspense>
+                }
             />
 
             <Suspense fallback={<LoadingState />}>
                 <div className="space-y-6">
-                    <DocumentoFiscalSummary documentoId={documentoId} />
+                    <DocumentoFiscalVoidedNotice documentoId={documentoId} />
 
-                    <DocumentoFiscalSectionTabs
-                        documentoId={documentoId}
-                        selected={seccion}
-                    />
-
-                    {seccion === 'impuestos' && (
-                        <DocumentoFiscalImpuestosTable documentoId={documentoId} />
-                    )}
-
-                    {seccion === 'lotes' && (
-                        <DocumentoFiscalLotesTable documentoId={documentoId} />
-                    )}
-
-                    {!seccion && (
-                        <EmptyState
-                            icon={<MousePointerClick className="size-7" />}
-                            title="Seleccione qué desea visualizar"
-                            description="Elija impuestos o lotes en el selector de arriba para ver el detalle."
+                    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+                        <DocumentoFiscalSummary
+                            documentoId={documentoId}
+                            className="xl:order-last"
                         />
-                    )}
+
+                        <div className="min-w-0 space-y-6">
+                            <DocumentoFiscalLotesTable documentoId={documentoId} />
+                            <DocumentoFiscalImpuestosTable documentoId={documentoId} />
+                            <DocumentoFiscalApprovalsTable documentoId={documentoId} />
+                        </div>
+                    </div>
                 </div>
             </Suspense>
         </div>

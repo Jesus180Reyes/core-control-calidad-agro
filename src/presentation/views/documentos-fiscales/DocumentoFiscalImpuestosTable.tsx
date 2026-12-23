@@ -1,4 +1,8 @@
 import {
+    DocumentoFiscalSectionCard,
+    EMBEDDED_TABLE_CLASS,
+} from '#/presentation/components/documentos-fiscales/DocumentoFiscalSectionCard'
+import {
     DataTable,
     type DataTableColumns,
 } from '#/presentation/components/shared/table/DataTable'
@@ -50,14 +54,16 @@ export function DocumentoFiscalImpuestosTable({
     const columns = createColumns(documento.moneda)
 
     return (
-        <DataTable
-            data={documento.impuestos}
-            columns={columns}
-            defaultSorting={[{ id: 'tarifa', desc: false }]}
-            maxHeight="32rem"
-            emptyTitle="El documento no tiene impuestos"
-            emptyDescription="Este documento fiscal se emitió sin tarifas de impuesto aplicadas."
-            className="animate-in fade-in-0 slide-in-from-bottom-2 duration-500 ease-out"
-        />
+        <DocumentoFiscalSectionCard title="Impuestos">
+            <DataTable
+                data={documento.impuestos}
+                columns={columns}
+                defaultSorting={[{ id: 'tarifa', desc: false }]}
+                maxHeight="32rem"
+                emptyTitle="El documento no tiene impuestos"
+                emptyDescription="Este documento fiscal se emitió sin tarifas de impuesto aplicadas."
+                className={EMBEDDED_TABLE_CLASS}
+            />
+        </DocumentoFiscalSectionCard>
     )
 }
