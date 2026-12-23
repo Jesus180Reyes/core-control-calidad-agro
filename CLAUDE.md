@@ -310,11 +310,21 @@ Ya no queda ninguna tabla a mano: `PesajesTable.tsx` (el `<table>` crudo del his
 
 Dos tablas paginan de a `TAMANO_PAGINA` (20, en `presentation/types/shared/paginacion.types.ts`): `/inspeccion-clientes` y `/historial`. La paginación del backend es **opt-in**: sin `pagina` ni `limite` responde la lista completa sin `paginacion`; con ellos, sólo las filas de la página y la clave hermana `paginacion: { pagina, limite, total, total_paginas }`. Por eso `paginacion` es opcional en `ClientesResponse` y `PesajesResponse`. `limite` viaja siempre explícito, para que el tamaño de página no dependa del default del backend. `/clientes` (la grilla de tarjetas) **no** pagina, a propósito.
 
-- **La ruta tiene la página** en un `useState`, al lado de los filtros, y no en la URL. Aplicar filtros vuelve a la página 1, sin transición, así que sigue suspendiendo con el `LoadingState`.
+- **La ruta tiene la página** en un `useState`, al lado de los filtros, y no en la URL. Aplicar filtros vuelve a la página 1. En `/inspeccion-clientes` también va en transición, porque se filtra mientras se escribe; en `/historial` sigue suspendiendo con el `LoadingState`.
 - **El cambio de página va en `startTransition`.** Cada página es una `queryKey` nueva y `useSuspenseQuery` volvería a suspender: con la transición, React deja la tabla anterior en pantalla, atenuada con `opacity-60`, y el `isPending` deshabilita Anterior y Siguiente hasta que llega la nueva. `placeholderData` no existe en `useSuspenseQuery`, por eso no se toca `useExecuteQuery`. Una página ya visitada sale de la caché.
 - **`PaginationBar`** (`components/shared/table/`, junto al `DataTable`) pinta "Página X de Y · N clientes", Anterior y Siguiente. Con `total === 0` no se renderiza: el estado vacío del `DataTable` ya lo dice.
 - **El orden de columna ordena sólo la página visible.** El `DataTable` sigue ordenando en el cliente y el backend no acepta un param de orden. En `/inspeccion-clientes` el `defaultSorting` por nombre ordena las 20 filas de la página, que son las primeras por `created_at`, no las primeras del alfabeto. Es una decisión aceptada; arreglarlo es un param de orden en el backend.
 - **`useClientInspection()` sin página es lo que mantiene completos los selectores.** El mismo hook alimenta la tabla, con `pagina`, y los tres selectores de cliente (`HistorialFiltersBar`, `DocumentosFiscalesFiltersBar`, `CreateDocumentoFiscalForm`), sin ella. Pasarle una página a un selector "para optimizar" lo deja mostrando 20 clientes sin avisar.
+
+## Inspección de clientes, lotes y pesajes
+
+`/inspeccion-clientes` → `/inspeccion-lotes-by-cliente` (**Registrados**) y `/clientes-finalizados` (**Finalizados**) → `/inspeccion-pesajes-by-lote` son un solo recorrido, todo en `DataTable`. No confundirlas con `/clientes` y `/lotes-clientes`, que son la selección de Control de Calidad y siguen con tarjetas.
+
+- **Las dos rutas de lotes comparten `ClientLotsHeader`**: migas, datos del cliente, **Editar Cliente** y las pestañas, que son `Link` con `replace`. El cliente sale de `useInspectedClient` (la lista completa de `/clientes/all`), así que recargar o entrar por URL también lo muestra; mientras carga se pinta el de `location.state`.
+- **El lote sí depende de `location.state.lote`**: sin él, `/inspeccion-pesajes-by-lote` no muestra Aprobar, Rechazar, el rango ni la columna Desvío. Quien navegue ahí tiene que pasar `{ lote, cliente }`.
+- **Los filtros se aplican solos** con `useAutoFilters` (`hooks/shared/`): el texto espera 400 ms, un selector o una fecha va en el momento, Enter no espera. La ruta los guarda en `startTransition`. La barra se arma con `FilterToolbar`, que cuenta los filtros activos escondidos en **Más filtros**; un filtro nuevo de ese panel se agrega a `moreNames`.
+- **`hideLabel`** en los `Controlled*` deja el label sólo para el lector de pantalla. No sacar el `label`.
+- **`LotWeighingsSummary` pide los pesajes sin filtros**: resume el lote entero, no lo que se ve en la tabla.
 
 ## Manual de usuario (SPEC 17)
 

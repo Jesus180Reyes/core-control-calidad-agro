@@ -86,7 +86,7 @@ Esta lista es el checklist de quien toma las capturas. Si un cambio modifica una
 | `4-5-crear-cliente.png` | El formulario de cliente nuevo. | Rehacer |
 | `4-5-crear-lote.png` | El formulario de lote nuevo. | Pendiente |
 | `4-6-inspeccion-clientes.png` | La tabla paginada de inspección de clientes. | Rehacer |
-| `4-6-inspeccion-pesajes.png` | Los pesajes de un lote. | Pendiente |
+| `4-6-inspeccion-pesajes.png` | Los pesajes de un lote, con el resumen. | Rehacer |
 | `4-8-historial.png` | El historial con filtros. | Pendiente |
 | `5-3-agri.png` | Agri con una pregunta y su respuesta. | Pendiente |
 | `5-4-mirador.png` | El Mirador con un lote seleccionado. | Pendiente |

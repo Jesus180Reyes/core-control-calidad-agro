@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus } from 'lucide-react'
 import { FormProvider, useForm, type SubmitErrorHandler, type SubmitHandler } from 'react-hook-form'
 
-import { ClientesHeader } from '#/presentation/components/clientes/ClientesHeader'
 import {
     CREATE_LOTE_FORM_ID,
     CreateLoteForm,
@@ -12,6 +11,7 @@ import {
 import { CustomButton } from '#/presentation/components/shared/button/CustomButton'
 import { CustomDialog } from '#/presentation/components/shared/dialog/CustomDialog'
 import { LoadingState } from '#/presentation/components/shared/LoadingState'
+import { ClientLotsHeader } from '#/presentation/views/inspeccion-lotes/ClientLotsHeader'
 import { LotesInspectionView } from '#/presentation/views/inspeccion-lotes/LotesInspectionView'
 import { createLoteSchema, type CreateLoteSchema } from '#/presentation/schema/crear-lote/crearLoteSchema'
 import { Can } from '#/presentation/components/shared/Can'
@@ -68,15 +68,9 @@ function RouteComponent() {
 
 
     return (
-        <div className="space-y-8">
-            <ClientesHeader
-                backTo="/inspeccion-clientes"
-                titulo="Lotes registrados"
-                descripcion={
-                    cliente
-                        ? `Todos los lotes de ${cliente.nombre}, activos e inactivos.`
-                        : 'Todos los lotes del cliente, activos e inactivos.'
-                }
+        <div className="space-y-6">
+            <ClientLotsHeader
+                clienteId={clienteId}
                 actions={
                     <Can permission='CREAR-CLIENTE-LOTE-NUEVO'>
 
@@ -92,7 +86,7 @@ function RouteComponent() {
             />
 
             <Suspense fallback={<LoadingState />}>
-                <LotesInspectionView clienteId={clienteId} />
+                <LotesInspectionView clienteId={clienteId} cliente={cliente} />
             </Suspense>
 
             <CustomDialog

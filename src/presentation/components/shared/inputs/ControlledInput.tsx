@@ -7,6 +7,8 @@ interface ControlledInputProps<TFieldValues extends FieldValues> {
     name: FieldPath<TFieldValues>
     control: Control<TFieldValues>
     label?: string
+    /** El label sigue existiendo para el lector de pantalla, pero no se pinta. */
+    hideLabel?: boolean
     placeholder?: string
     type?: string
     className?: string
@@ -25,6 +27,7 @@ export function ControlledInput<TFieldValues extends FieldValues>({
     name,
     control,
     label,
+    hideLabel = false,
     placeholder,
     type = 'text',
     className = '',
@@ -50,7 +53,7 @@ export function ControlledInput<TFieldValues extends FieldValues>({
                         {label && (
                             <Label
                                 htmlFor={name}
-                                className={`text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error
+                                className={`${hideLabel ? 'sr-only' : ''} text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error
                                     ? 'text-rose-500'
                                     : 'text-text-muted group-focus-within:text-brand'
                                     }`}

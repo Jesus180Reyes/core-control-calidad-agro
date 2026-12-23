@@ -20,6 +20,8 @@ interface ControlledSelectorProps<TFieldValues extends FieldValues> {
     name: FieldPath<TFieldValues>
     control: Control<TFieldValues>
     label?: string
+    /** El label sigue existiendo para el lector de pantalla, pero no se pinta. */
+    hideLabel?: boolean
     placeholder?: string
     options: SelectOption[]
     className?: string
@@ -37,6 +39,7 @@ export function ControlledSelector<TFieldValues extends FieldValues>({
     name,
     control,
     label,
+    hideLabel = false,
     placeholder = 'Seleccionar...',
     options,
     className = '',
@@ -71,11 +74,11 @@ export function ControlledSelector<TFieldValues extends FieldValues>({
 
                 return (
                     // `group` habilita que label e ícono reaccionen al foco del campo.
-                    <div className={`group space-y-1.5 w-full ${className}`}>
+                    <div className={`group w-full ${hideLabel ? '' : 'space-y-1.5'} ${className}`}>
                         {label && (
                             <Label
                                 htmlFor={name}
-                                className={`text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error
+                                className={`${hideLabel ? 'sr-only' : ''} text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error
                                     ? 'text-rose-500'
                                     : 'text-text-muted group-focus-within:text-brand'
                                     }`}

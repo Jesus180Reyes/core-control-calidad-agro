@@ -21,6 +21,8 @@ interface ControlledDatePickerProps<TFieldValues extends FieldValues> {
     name: FieldPath<TFieldValues>
     control: Control<TFieldValues>
     label?: string
+    /** El label sigue existiendo para el lector de pantalla, pero no se pinta. */
+    hideLabel?: boolean
     placeholder?: string
     className?: string
     icon?: ReactNode
@@ -44,6 +46,7 @@ export function ControlledDatePicker<TFieldValues extends FieldValues>({
     name,
     control,
     label,
+    hideLabel = false,
     placeholder = 'Seleccionar fecha',
     className = '',
     icon = <CalendarIcon className="size-4" />,
@@ -61,6 +64,7 @@ export function ControlledDatePicker<TFieldValues extends FieldValues>({
                     field={field}
                     error={error}
                     label={label}
+                    hideLabel={hideLabel}
                     placeholder={placeholder}
                     className={className}
                     icon={icon}
@@ -78,6 +82,7 @@ interface DatePickerFieldProps<TFieldValues extends FieldValues> {
     field: ControllerRenderProps<TFieldValues, FieldPath<TFieldValues>>
     error?: FieldErrorType
     label?: string
+    hideLabel: boolean
     placeholder: string
     className: string
     icon?: ReactNode
@@ -93,6 +98,7 @@ function DatePickerField<TFieldValues extends FieldValues>({
     field,
     error,
     label,
+    hideLabel,
     placeholder,
     className,
     icon,
@@ -122,7 +128,7 @@ function DatePickerField<TFieldValues extends FieldValues>({
             {label && (
                 <Label
                     htmlFor={name}
-                    className={`text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error ? 'text-rose-500' : 'text-text-muted group-focus-within:text-brand'
+                    className={`${hideLabel ? 'sr-only' : ''} text-[11px] font-bold tracking-wider uppercase transition-colors duration-200 ${error ? 'text-rose-500' : 'text-text-muted group-focus-within:text-brand'
                         }`}
                 >
                     {label}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Edit, MoreHorizontal, Package, PackageCheck, Trash } from 'lucide-react'
+import { Edit, MoreHorizontal, Trash } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -11,7 +11,6 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import type { Cliente } from '#/presentation/types/clientes/clientes.types'
-import { useNavigate } from '@tanstack/react-router'
 import { RejectClienteDialog } from '#/presentation/components/inspeccion-clientes/RejectClienteDialog'
 import { EditClienteDialog } from '#/presentation/components/inspeccion-clientes/EditClienteDialog'
 import { EditOperadoresClienteDialog } from '#/presentation/components/inspeccion-clientes/EditOperadoresClienteDialog'
@@ -35,11 +34,10 @@ interface RowAction {
     separatorBefore?: boolean
 }
 
-type ItemActionSelected = 'RECHAZAR_CLIENTE' | 'EDITAR_CLIENTE' | 'EDITAR_OPERADORES_VINCULADOS_CLIENTE' | 'VER_REPORTE_LOTES' | null;
+type ItemActionSelected = 'RECHAZAR_CLIENTE' | 'EDITAR_CLIENTE' | 'EDITAR_OPERADORES_VINCULADOS_CLIENTE' | null;
 export function ClientRowActions({ cliente }: ClientRowActionsProps) {
     const [selectedAction, setselectedAction] = useState<ItemActionSelected>(null);
     const [abierto, setAbierto] = useState(false);
-    const navigate = useNavigate();
 
     const actions: RowAction[] = [
         {
@@ -55,28 +53,6 @@ export function ClientRowActions({ cliente }: ClientRowActionsProps) {
             run: () => setselectedAction('EDITAR_OPERADORES_VINCULADOS_CLIENTE'),
         },
         {
-            label: 'Ver lotes pendientes de inspección',
-            icon: Package,
-            permission: PERMISSIONS.VERCLIENTELOTES,
-            run: () =>
-                navigate({
-                    to: '/inspeccion-lotes-by-cliente',
-                    search: { clienteId: cliente.id },
-                    state: { cliente },
-                }),
-        },
-        {
-            label: 'Ver lotes finalizados por aprobador',
-            icon: PackageCheck,
-            permission: PERMISSIONS.VERCLIENTELOTES,
-            run: () =>
-                navigate({
-                    to: '/clientes-finalizados',
-                    search: { clienteId: cliente.id },
-                    state: { cliente },
-                }),
-        },
-        {
             label: 'Rechazar Cliente',
             icon: Trash,
             run: () => setselectedAction('RECHAZAR_CLIENTE'),
@@ -88,7 +64,7 @@ export function ClientRowActions({ cliente }: ClientRowActionsProps) {
     ]
 
     return (
-        <>
+        <Can anyOf={[PERMISSIONS.EDITARCLIENTE, PERMISSIONS.EDITAROPERADORESCLIENTE, PERMISSIONS.RECHAZARCLIENTE]}>
             <RowActionsMenu
                 open={abierto}
                 onOpenChange={setAbierto}
@@ -113,7 +89,7 @@ export function ClientRowActions({ cliente }: ClientRowActionsProps) {
                 open={selectedAction === 'EDITAR_OPERADORES_VINCULADOS_CLIENTE'}
                 onOpenChange={(open) => !open && setselectedAction(null)}
             />
-        </>
+        </Can>
     )
 }
 

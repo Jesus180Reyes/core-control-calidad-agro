@@ -30,11 +30,11 @@ function RouteComponent() {
     // `isPending` ya es el de crear cliente: este es el de la página.
     const [isPagePending, startTransition] = useTransition()
 
-    // Filtrar vuelve a la página 1 y sigue suspendiendo con el LoadingState, como antes.
-    const aplicarFiltros = (nuevos: FiltrosClientes) => {
-        setFiltros(nuevos)
-        setPagina(1)
-    }
+    const aplicarFiltros = (nuevos: FiltrosClientes) =>
+        startTransition(() => {
+            setFiltros(nuevos)
+            setPagina(1)
+        })
 
     // En transición: la tabla anterior queda en pantalla mientras llega la página nueva.
     const cambiarPagina = (nueva: number) => startTransition(() => setPagina(nueva))
@@ -66,10 +66,9 @@ function RouteComponent() {
 
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-6">
             <ClientesHeader
-                titulo="Inspección de clientes"
-                descripcion="Revisá los datos de cada cliente antes de habilitarlo para pesar."
+                titulo="Clientes"
                 actions={
                     <Can permission='CREAR-CLIENTE-NUEVO'>
 
@@ -85,7 +84,7 @@ function RouteComponent() {
             />
 
             <Suspense fallback={<LoadingState />}>
-                <ClientesFiltersBar filtros={filtros} onApply={aplicarFiltros} />
+                <ClientesFiltersBar onApply={aplicarFiltros} />
             </Suspense>
 
             <Suspense fallback={<LoadingState />}>

@@ -524,7 +524,7 @@ El nombre, la identificación fiscal, el código de exportación, el producto y 
 *El formulario Nuevo lote, con el rango de peso.*
 
 1. En el menú lateral, pulse **Clientes**.
-2. En la fila del cliente, pulse el botón **⋯** y elija **Ver lotes pendientes de inspección**.
+2. En la fila del cliente, pulse **Ver lotes**.
 3. Pulse **Crear nuevo lote**. Se abre el formulario **Nuevo lote**.
 4. Complete **Nombre del lote**, **Variedad o talla**, **Unidad de medida** y **Producto**.
 5. Complete el rango: **Peso mínimo**, **Peso ideal** y **Peso máximo**, en la unidad de medida que eligió.
@@ -544,39 +544,47 @@ Los tres pesos tienen que ser mayores que 0, y el mínimo no puede ser mayor que
 
 **La lista de clientes**
 
-- Para buscar un cliente, use los filtros **Nombre del cliente**, **Producto**, **Código de exportación** o **Identificación fiscal**, y pulse **Buscar**. **Limpiar Filtros** vuelve a mostrar todos.
+- Para buscar un cliente, escriba en **Buscar por nombre...** o elija un producto en **Todos los productos**. La tabla se actualiza sola, sin pulsar ningún botón.
+- **Más filtros** permite buscar además por **Código de exportación** o **Identificación fiscal**. **Limpiar Filtros** vuelve a mostrar todos.
 - La tabla muestra 20 clientes por página. Use **Anterior** y **Siguiente** para pasar de página.
-- Cada fila tiene un botón **⋯** con las acciones sobre ese cliente:
-  - **Ver lotes pendientes de inspección**: todos los lotes del cliente.
-  - **Ver lotes finalizados por aprobador**: los lotes que el aprobador ya dio por terminados.
+- **Ver lotes**, en la fila del cliente, abre sus lotes.
+- Según sus permisos, la fila tiene también un botón **⋯** con las demás acciones sobre ese cliente (vea los capítulos [5.6](#cap-5-6) y [5.7](#cap-5-7)).
 
 **Los lotes de un cliente**
 
-**Ver lotes pendientes de inspección** muestra una tarjeta por lote, activos e inactivos. Pulse una tarjeta para ver sus pesajes.
+La pantalla muestra arriba los datos del cliente y dos pestañas:
+
+- **Registrados**: todos los lotes del cliente, activos e inactivos, con su origen, su rango de peso y su estado. La marca sobre la barra del rango es el peso ideal. Para encontrar un lote, escriba en **Buscar por nombre de lote...**. **Ver pesajes** abre los pesajes del lote.
+- **Finalizados**: los lotes que el aprobador ya dio por terminados.
+
+Para volver, pulse **Clientes** o el nombre del cliente en la línea de arriba del título.
 
 **Los pesajes de un lote**
 
 ![Pesajes de un lote](capturas/4-6-inspeccion-pesajes.png)
 
-*Los pesajes de un lote, con los botones para aprobarlo o rechazarlo.*
+*Los pesajes de un lote, con el resumen y los botones para aprobarlo o rechazarlo.*
 
-La pantalla **Pesajes registrados** muestra:
+La pantalla lleva el nombre del lote y muestra:
 
-- Los datos del lote.
-- Los botones **Aprobar lote** y **Rechazar lote** (vea el [capítulo 4.7](#cap-4-7)).
-- Una tabla con todos los pesajes del lote: fecha, peso bruto, tara, peso neto, estado de calidad, si está fuera de rango y quién lo registró.
+- Los botones **Rechazar lote** y **Aprobar lote** (vea el [capítulo 4.7](#cap-4-7)).
+- Un resumen de todo el lote: **Pesajes**, **Fuera de rango**, **Neto promedio** y el rango de peso. El resumen no cambia al filtrar la tabla.
+- Una tabla con los pesajes: **Fecha**, **ID**, **Bruto**, **Tara**, **Neto**, **Desvío**, **Estado** y **Usuario**.
 
-Puede filtrar los pesajes por **Usuario**, por fecha (**Desde** y **Hasta**), por **Fuera de rango** o por **Estado de calidad**.
+El **Desvío** es la diferencia entre el peso neto y el peso ideal del lote: con **+** pesó de más y con **−** pesó de menos. Sale en rojo si el pesaje está fuera de rango.
+
+Puede filtrar los pesajes por usuario, por estado de calidad o por **Sólo fuera de rango**. En **Más filtros** están las fechas (**Desde** y **Hasta**).
 
 **Volver a descargar un ticket.** En la fila del pesaje, pulse **⋯** y elija **Descargar etiqueta**. El ticket se descarga como PDF, para imprimirlo de nuevo.
 
 **Los lotes finalizados**
 
-**Ver lotes finalizados por aprobador** muestra los lotes que el aprobador ya terminó, con quién lo aprobó y quién lo finalizó. Desde ahí puede:
+La pestaña **Finalizados** muestra los lotes que el aprobador ya terminó, con quién lo aprobó y quién lo finalizó. Desde ahí puede:
 
-- Filtrar los lotes por **Nombre de lote**, **Producto**, **Origen** o fecha de finalización (**Finalizado desde** y **Finalizado hasta**). Elija los filtros y pulse **Buscar**; **Limpiar Filtros** vuelve a mostrar todos los lotes.
+- Filtrar los lotes por nombre, producto u origen. En **Más filtros** están las fechas de finalización (**Finalizado desde** y **Finalizado hasta**).
 - **Descargar Reporte de lotes finalizados**, en PDF o en Excel, opcionalmente entre dos fechas de finalización.
-- **Ver resumen del lote**: un resumen del lote escrito por inteligencia artificial.
+- **Acta**: descarga el acta de entrega del lote, en PDF o en Excel.
+- **Resumen**: un resumen del lote escrito por inteligencia artificial.
 
 <a id="cap-4-7"></a>
 
@@ -671,8 +679,8 @@ El PIN lo asigna el administrador del sistema. Si no tiene uno, o si lo olvidó,
 Desde los pesajes de un lote (vea el [capítulo 4.6](#cap-4-6)), el supervisor puede rechazar un pesaje ya guardado, por ejemplo si se registró en el lote equivocado.
 
 1. En el menú lateral, pulse **Clientes**.
-2. En la fila del cliente, pulse **⋯** y elija **Ver lotes pendientes de inspección**.
-3. Pulse la tarjeta del lote.
+2. En la fila del cliente, pulse **Ver lotes**.
+3. En la fila del lote, pulse **Ver pesajes**.
 4. En la fila del pesaje, pulse **⋯** y elija **Rechazar Pesaje**.
 5. En **Motivo del rechazo**, explique por qué. Debe tener al menos 5 caracteres.
 6. Pulse **Rechazar pesaje** para confirmar.
@@ -842,7 +850,7 @@ Si un dato de un cliente quedó mal cargado o cambió, el supervisor lo puede co
 
 1. En el menú lateral, pulse **Clientes**.
 2. Busque al cliente con los filtros, si hace falta.
-3. En la fila del cliente, pulse **⋯** y elija **Editar Cliente**.
+3. En la fila del cliente, pulse **⋯** y elija **Editar Cliente**. También puede pulsar **Editar Cliente** en la pantalla de sus lotes.
 4. En el diálogo **Editar cliente**, cambie los datos que necesite: **Nombre**, **Teléfono**, **Dirección de planta** o **Producto**.
 5. Pulse **Guardar cambios**.
 
@@ -960,7 +968,7 @@ El aprobador revisa los lotes que la planta ya terminó de pesar. Su trabajo emp
 3. El aprobador revisa el lote y cada uno de sus pesajes. Puede aprobarlos o rechazarlos.
 4. Si todo está en orden, el aprobador **finaliza** el lote. Si no, lo **rechaza** indicando el motivo.
 
-Los lotes finalizados se pueden consultar desde **Clientes**, con **Ver lotes finalizados por aprobador** (vea el [capítulo 4.6](#cap-4-6)). Ahí se ve quién aprobó y quién finalizó cada lote.
+Los lotes finalizados se pueden consultar desde **Clientes**: pulse **Ver lotes** y elija la pestaña **Finalizados** (vea el [capítulo 4.6](#cap-4-6)). Ahí se ve quién aprobó y quién finalizó cada lote.
 
 <a id="cap-7-2"></a>
 
@@ -1137,4 +1145,5 @@ Esta tabla muestra qué pantallas y acciones tiene cada rol en esta versión del
 - Capítulo 8: la sesión se mantiene abierta mientras se use el sistema, sin volver a ingresar cada jornada. Se explican los motivos por los que el sistema lo devuelve a la pantalla de ingreso, y qué hacer si al ingresar aparece "El usuario esta inactivo".
 - Sección 4.1: después de guardar un pesaje, el siguiente empieza recién cuando se retira el producto de la báscula. Si el indicador deja de enviar el peso, la muestra en pantalla se descarta y no se puede registrar hasta que la señal vuelva.
 - Sección 2.2: al autorizar una báscula nueva, el sistema la detecta solo (**Detectando la báscula…**) y muestra la lectura para compararla con el indicador antes de **Usar esta báscula**. Cada báscula de la lista tiene **Volver a detectar**. Sección 4.1: si la báscula pesa en otra unidad que el lote, no se puede registrar el pesaje. Nueva sección 4.9: **Configurar a mano**, para una báscula que no se reconoce sola. Capítulo 8: "No se pudo reconocer la báscula" y "La báscula pesa en otra unidad".
+- Sección 4.6: **Clientes**, los lotes de un cliente y los pesajes de un lote tienen un diseño nuevo. **Ver lotes** está a la vista en cada fila, los lotes registrados y finalizados son dos pestañas de la misma pantalla, los filtros se aplican solos, sin **Buscar**, y los pesajes suman un resumen del lote y la columna **Desvío**. El acta y el resumen de un lote finalizado se piden con **Acta** y **Resumen**.
 - Los diálogos tienen un diseño nuevo: un ícono que indica de qué se trata, los datos a la vista y los botones del mismo tamaño. Sección 4.3: el **Bloqueo Crítico** muestra el peso frente al rango del lote. Sección 4.4: el diálogo del ticket muestra el peso neto, el peso bruto, la tara y el lote.
