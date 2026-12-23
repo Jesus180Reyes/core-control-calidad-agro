@@ -1,7 +1,6 @@
 # SPEC 27 — Máscara del número de documento fiscal
 
-> **Status:** Approved
-> **Depends on:** el formulario `CreateDocumentoFiscalForm` ya existente
+> **Status:** Implemented  **Depends on:** el formulario `CreateDocumentoFiscalForm` ya existente
 > **Date:** 2026-12-22
 > **Objective:** Que el campo "Número del documento" se formatee solo como `000-001-01-00000001` mientras el usuario escribe.
 
